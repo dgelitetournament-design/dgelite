@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DG ELITE TOURNAMENT | Free Fire MAX Official Portal</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Orbitron & Rajdhani for Esports Typography, Inter for Body -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        orbitron: ['Orbitron', 'sans-serif'],
+                        rajdhani: ['Rajdhani', 'sans-serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: {
+                            DEFAULT: '#050505',
+                            light: '#0c0c0c',
+                            card: '#141414',
+                        },
+                        gold: {
+                            light: '#FFE97F',
+                            DEFAULT: '#FFD700',
+                            metallic: '#D4AF37',
+                            dark: '#AA7C11',
+                        },
+                        crimson: {
+                            dark: '#2a0808',
+                            DEFAULT: '#dc2626',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom Luxury Black & Gold Styles -->
+    <style>
+        html, body {
+            background-color: #050505;
+            color: #f3f4f6;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        /* Subtle Gold Tactical Grid */
+        .bg-gold-grid {
+            background-image:
+                linear-gradient(to right, rgba(212, 175, 55, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(212, 175, 55, 0.04) 1px, transparent 1px);
+            background-size: 42px 42px;
+        }
+
+        /* Metallic Gold Text Gradient */
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #FFF5B8 0%, #FFD700 42%, #D4AF37 75%, #AA7C11 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Metallic Gold Button Gradient */
+        .btn-gold {
+            background: linear-gradient(135deg, #AA7C11 0%, #D4AF37 35%, #FFD700 70%, #FFE97F 100%);
+            color: #050505;
+            box-shadow: 0 0 22px rgba(255, 215, 0, 0.28);
+            transition: transform 0.2s ease, box-shadow 0.25s ease, filter 0.2s ease;
+        }
+        .btn-gold:hover {
+            box-shadow: 0 0 32px rgba(255, 215, 0, 0.5);
+            filter: brightness(1.06);
+        }
+        .btn-gold:active {
+            transform: scale(0.98);
+        }
+
+        /* Luxury Obsidian Glass Card */
+        .glass-gold {
+            background: rgba(16, 16, 16, 0.82);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(212, 175, 55, 0.22);
+        }
+
+        /* Interactive Mode Card Hover */
+        .mode-card {
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .mode-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(255, 215, 0, 0.65);
+            box-shadow: 0 20px 45px -12px rgba(255, 215, 0, 0.2);
+        }
+        .mode-card .banner-art {
+            transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .mode-card:hover .banner-art {
+            transform: scale(1.04);
+        }
+
+        /* View Fade-In Transition */
+        @keyframes viewFadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .view-animate {
+            animation: viewFadeIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Anti-Cheat Warning Pulse Border */
+        @keyframes alertPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.35); }
+            50% { box-shadow: 0 0 22px 2px rgba(220, 38, 38, 0.45); }
+        }
+        .anticheat-pulse {
+            animation: alertPulse 2.4s ease-in-out infinite;
+        }
+
+        /* Custom Thin Gold Scrollbar for Chat */
+        .chat-scroll::-webkit-scrollbar {
+            width: 5px;
+        }
+        .chat-scroll::-webkit-scrollbar-track {
+            background: #0c0c0c;
+        }
+        .chat-scroll::-webkit-scrollbar-thumb {
+            background: rgba(212, 175, 55, 0.4);
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="bg-obsidian bg-gold-grid min-h-screen font-sans antialiased selection:bg-gold selection:text-obsidian">
+
+    <!-- Subtle Top Ambient Gold Spotlight -->
+    <div class="pointer-events-none fixed inset-x-0 top-0 -z-10 h-[380px] bg-[radial-gradient(ellipse_at_top,_rgba(255,215,0,0.12),_rgba(170,124,17,0.04)_48%,_transparent_75%)]"></div>
+
+    <!-- ===================================================================== -->
+    <!-- 1. STICKY DARK GLASS HEADER / NAVBAR                                  -->
+    <!-- ===================================================================== -->
+    <header class="sticky top-0 z-40 w-full border-b border-gold-metallic/20 bg-obsidian/85 backdrop-blur-md">
+        <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
+
+            <!-- Brand Identity -->
+            <button type="button" onclick="switchView('home')" class="group flex items-center gap-3 text-left focus:outline-none">
+                <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-gold/45 bg-gradient-to-br from-gold/20 via-obsidian-card to-obsidian shadow-[0_0_15px_rgba(255,215,0,0.18)] transition group-hover:border-gold">
+                    <!-- Crown & Shield SVG -->
+                    <svg class="h-5 w-5 text-gold" viewBox="0 0 24 24" fill="none">
+                        <path d="M12 2L4 5.5V11.5C4 16.8 7.4 21.4 12 22.8C16.6 21.4 20 16.8 20 11.5V5.5L12 2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                        <path d="M8.5 13.5L9.5 9.5L12 11.5L14.5 9.5L15.5 13.5H8.5Z" fill="#FFD700"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="font-orbitron text-base font-extrabold tracking-wider text-gold-gradient sm:text-xl">DG ELITE TOURNAMENT</span>
+                        <span class="rounded border border-gold/40 bg-gold/10 px-1.5 py-0.5 font-rajdhani text-[10px] font-bold tracking-widest text-gold uppercase">FREE FIRE MAX</span>
+                    </div>
+                </div>
+            </button>
+
+            <!-- Right Action: Back to Modes (Visible only in BR Details View) -->
+            <div class="flex items-center gap-2.5">
+                <button id="navBackBtn" type="button" onclick="switchView('home')" class="hidden items-center gap-1.5 rounded-xl border border-gold/40 bg-obsidian-card px-3.5 py-2 font-rajdhani text-xs font-bold tracking-wider text-gold uppercase transition hover:border-gold hover:bg-gold/10 sm:px-4 sm:text-sm">
+                    <span>&larr;</span>
+                    <span>Back to Modes</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- 2. HOME VIEW (MODE SELECTION: BR & CS)                                -->
+    <!-- ===================================================================== -->
+    <div id="homeView" class="view-animate">
+
+        <!-- Compact High-Impact Hero -->
+        <section class="px-4 pt-10 pb-8 text-center sm:px-6 sm:pt-14 sm:pb-10 lg:px-8">
+            <div class="mx-auto max-w-4xl">
+                <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-gold/30 bg-gold/10 px-4 py-1.5">
+                    <span class="h-2 w-2 rounded-full bg-gold shadow-[0_0_8px_#FFD700]"></span>
+                    <span class="font-rajdhani text-xs font-bold tracking-[0.22em] text-gold-light uppercase">SEASON 2026 • OFFICIAL ESPORTS ARENA</span>
+                </div>
+
+                <h1 class="font-orbitron text-3xl font-black tracking-tight text-gold-gradient sm:text-5xl lg:text-6xl">
+                    CHOOSE YOUR BATTLEGROUND
+                </h1>
+
+                <p class="mx-auto mt-3 max-w-2xl font-rajdhani text-base font-semibold tracking-wide text-gray-400 sm:text-xl">
+                    Select your Free Fire MAX tournament mode below to view prize pools, rules, and instant slot registration.
+                </p>
+            </div>
+        </section>
+
+        <!-- Mode Selection Grid -->
+        <main class="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 gap-7 lg:grid-cols-2 lg:gap-8">
+
+                <!-- =========================================================== -->
+                <!-- CARD A: BR (BATTLE ROYALE)                                  -->
+                <!-- =========================================================== -->
+                <article onclick="switchView('br')" class="mode-card glass-gold group flex cursor-pointer flex-col overflow-hidden rounded-2xl">
+
+                    <!-- BR Banner Container -->
+                    <!-- CUSTOM IMAGE TIP: Replace the <svg> below with your own BR image:
+                         <img src="YOUR_BR_IMAGE_URL.jpg" alt="Free Fire Battle Royale" class="banner-art h-full w-full object-cover" /> -->
+                    <div class="relative aspect-[16/9] w-full overflow-hidden bg-obsidian-light">
+                        <svg class="banner-art h-full w-full object-cover" viewBox="0 0 800 450" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Free Fire Battle Royale Gold & Black Artwork">
+                            <defs>
+                                <linearGradient id="brBg" x1="400" y1="0" x2="400" y2="450" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#050505"/>
+                                    <stop offset="48%" stop-color="#211805"/>
+                                    <stop offset="82%" stop-color="#6b4d09"/>
+                                    <stop offset="100%" stop-color="#D4AF37"/>
+                                </linearGradient>
+                                <radialGradient id="brGlow" cx="50%" cy="66%" r="48%">
+                                    <stop offset="0%" stop-color="#FFD700" stop-opacity="0.72"/>
+                                    <stop offset="45%" stop-color="#AA7C11" stop-opacity="0.28"/>
+                                    <stop offset="100%" stop-color="#050505" stop-opacity="0"/>
+                                </radialGradient>
+                                <linearGradient id="brBottomFade" x1="400" y1="290" x2="400" y2="450" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#101010" stop-opacity="0"/>
+                                    <stop offset="100%" stop-color="#101010" stop-opacity="0.98"/>
+                                </linearGradient>
+                            </defs>
+
+                            <!-- Sky & Bermuda Horizon Glow -->
+                            <rect width="800" height="450" fill="url(#brBg)"/>
+                            <rect width="800" height="450" fill="url(#brGlow)"/>
+
+                            <!-- Supply Plane Silhouette -->
+                            <g opacity="0.55" transform="translate(135, 70) scale(0.75)">
+                                <path d="M0 15L45 10L85 2L95 5L65 16L105 18L115 14L120 16L108 23L60 22L25 32L15 30L38 20L0 18Z" fill="#FFD700"/>
+                            </g>
+
+                            <!-- Bermuda Distant Mountains -->
+                            <path d="M0 325 L105 260 L205 295 L320 230 L435 288 L560 240 L680 280 L800 250 L800 450 L0 450 Z" fill="#141007" opacity="0.85"/>
+                            <path d="M0 360 L150 320 L290 350 L430 310 L585 340 L720 305 L800 335 L800 450 L0 450 Z" fill="#090909"/>
+
+                            <!-- Gold Airdrop Crate with Parachute -->
+                            <g transform="translate(555, 115)">
+                                <!-- Parachute Canopy -->
+                                <path d="M5 45 C5 10, 95 10, 95 45 C80 35, 65 35, 50 45 C35 35, 20 35, 5 45 Z" fill="#D4AF37" stroke="#FFE97F" stroke-width="1.6"/>
+                                <!-- Parachute Cords -->
+                                <line x1="12" y1="42" x2="34" y2="90" stroke="#FFD700" stroke-width="1.1" opacity="0.8"/>
+                                <line x1="50" y1="42" x2="50" y2="90" stroke="#FFD700" stroke-width="1.1" opacity="0.8"/>
+                                <line x1="88" y1="42" x2="66" y2="90" stroke="#FFD700" stroke-width="1.1" opacity="0.8"/>
+                                <!-- Crate -->
+                                <rect x="31" y="90" width="38" height="34" rx="4" fill="#141414" stroke="#FFD700" stroke-width="2.2"/>
+                                <line x1="31" y1="107" x2="69" y2="107" stroke="#FFD700" stroke-width="2"/>
+                                <rect x="44" y="100" width="12" height="14" rx="1.5" fill="#FFD700"/>
+                            </g>
+
+                            <!-- Squad Silhouettes -->
+                            <g fill="#050505">
+                                <!-- Center IGL -->
+                                <path d="M362 450 L370 362 L355 316 L372 276 C376 264, 388 260, 396 260 C406 260, 414 268, 414 278 L420 294 L452 284 L456 294 L418 310 L424 362 L434 450 Z"/>
+                                <path d="M406 290 L482 268 L486 275 L414 298 Z"/>
+                                <!-- Left Flanker -->
+                                <path d="M225 450 L238 375 L228 332 L246 298 C252 290, 264 288, 270 296 L282 328 L294 375 L302 450 Z"/>
+                                <!-- Right Sniper -->
+                                <path d="M492 450 L504 388 L494 352 L512 324 C518 318, 528 320, 532 328 L544 366 L558 450 Z"/>
+                            </g>
+
+                            <!-- Tactical Gold Reticle -->
+                            <g stroke="#FFD700" stroke-opacity="0.3" stroke-width="1.4">
+                                <circle cx="400" cy="210" r="72" stroke-dasharray="14 8"/>
+                                <line x1="310" y1="210" x2="342" y2="210"/>
+                                <line x1="458" y1="210" x2="490" y2="210"/>
+                                <line x1="400" y1="120" x2="400" y2="152"/>
+                                <line x1="400" y1="268" x2="400" y2="300"/>
+                            </g>
+
+                            <!-- Gold Embers -->
+                            <circle cx="170" cy="200" r="2.2" fill="#FFD700" opacity="0.8"/>
+                            <circle cx="305" cy="145" r="1.8" fill="#FFE97F" opacity="0.7"/>
+                            <circle cx="490" cy="175" r="2.4" fill="#FFD700" opacity="0.85"/>
+                            <circle cx="690" cy="220" r="2" fill="#D4AF37" opacity="0.8"/>
+
+                            <!-- Smooth Bottom Blend -->
+                            <rect width="800" height="450" fill="url(#brBottomFade)"/>
+                        </svg>
+
+                        <!-- Top Left BR Badge -->
+                        <div class="absolute top-3.5 left-3.5 flex items-center gap-2 rounded-lg border border-gold/50 bg-obsidian/85 px-3 py-1 backdrop-blur-md">
+                            <span class="h-2 w-2 rounded-full bg-gold shadow-[0_0_8px_#FFD700]"></span>
+                            <span class="font-orbitron text-[11px] font-bold tracking-widest text-gold uppercase">BR • LIVE</span>
+                        </div>
+
+                        <!-- Top Right Prize Tag -->
+                        <div class="absolute top-3.5 right-3.5 rounded-lg border border-gold/30 bg-obsidian/80 px-3 py-1 font-rajdhani text-xs font-bold tracking-wider text-gold-light backdrop-blur-md">
+                            PRIZE POOL ₹2,200
+                        </div>
+                    </div>
+
+                    <!-- BR Card Body -->
+                    <div class="flex flex-1 flex-col justify-between p-6 sm:p-7">
+                        <div>
+                            <div class="flex items-baseline gap-3">
+                                <span class="font-orbitron text-4xl font-black tracking-wider text-gold-gradient sm:text-5xl">BR</span>
+                                <h2 class="font-rajdhani text-xl font-bold tracking-[0.18em] text-gold-light uppercase sm:text-2xl">BATTLE ROYALE</h2>
+                            </div>
+
+                            <p class="mt-2.5 text-sm leading-relaxed text-gray-400">
+                                Full-map survival tournament across 3 competitive stages. Drop in, outlast 12 elite squads, and claim the ₹2,200 prize pool.
+                            </p>
+
+                            <!-- Specs Pills -->
+                            <div class="mt-4 flex flex-wrap gap-2">
+                                <span class="rounded-lg border border-gold/25 bg-gold/10 px-3 py-1 font-rajdhani text-xs font-bold tracking-wider text-gold-light uppercase">Squad</span>
+                                <span class="rounded-lg border border-gold/25 bg-gold/10 px-3 py-1 font-rajdhani text-xs font-bold tracking-wider text-gold-light uppercase">48 Players</span>
+                                <span class="rounded-lg border border-gold/25 bg-gold/10 px-3 py-1 font-rajdhani text-xs font-bold tracking-wider text-gold-light uppercase">Full Map</span>
+                            </div>
+                        </div>
+
+                        <!-- Prominent Metallic Gold CTA -->
+                        <div class="mt-6 flex flex-col gap-2.5 sm:flex-row">
+                            <button type="button" onclick="event.stopPropagation(); switchView('br')" class="btn-gold flex flex-1 items-center justify-center gap-2 rounded-xl px-5 py-3.5 font-orbitron text-xs font-extrabold tracking-wider sm:text-sm">
+                                <span>PLAY BR MODE</span>
+                                <svg class="h-4 w-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                                </svg>
+                            </button>
+                            <button type="button" onclick="event.stopPropagation(); openRegModal('Battle Royale (BR)')" class="flex flex-1 items-center justify-center gap-2 rounded-xl border-2 border-gold/75 bg-obsidian/70 px-5 py-3.5 font-orbitron text-xs font-extrabold tracking-wider text-gold transition hover:bg-gold hover:text-obsidian active:scale-[0.98] sm:text-sm">
+                                <span>REGISTER YOUR SQUAD</span>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- =========================================================== -->
+                <!-- CARD B: CS (CLASH SQUAD)                                    -->
+                <!-- =========================================================== -->
+                <article onclick="openCsModal()" class="mode-card glass-gold group flex cursor-pointer flex-col overflow-hidden rounded-2xl">
+
+                    <!-- CS Banner Container -->
+                    <!-- CUSTOM IMAGE TIP: Replace the <svg> below with your own CS image:
+                         <img src="YOUR_CS_IMAGE_URL.jpg" alt="Free Fire Clash Squad" class="banner-art h-full w-full object-cover" /> -->
+                    <div class="relative aspect-[16/9] w-full overflow-hidden bg-obsidian-light">
+                        <svg class="banner-art h-full w-full object-cover" viewBox="0 0 800 450" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Free Fire Clash Squad 4v4 Gold & Black Artwork">
+                            <defs>
+                                <linearGradient id="csLeftBg" x1="0" y1="0" x2="420" y2="450" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#0a0a0a"/>
+                                    <stop offset="60%" stop-color="#241b07"/>
+                                    <stop offset="100%" stop-color="#050505"/>
+                                </linearGradient>
+                                <linearGradient id="csRightBg" x1="800" y1="0" x2="380" y2="450" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#141006"/>
+                                    <stop offset="60%" stop-color="#332509"/>
+                                    <stop offset="100%" stop-color="#050505"/>
+                                </linearGradient>
+                                <linearGradient id="goldBolt" x1="400" y1="0" x2="400" y2="450" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#FFE97F"/>
+                                    <stop offset="50%" stop-color="#FFD700"/>
+                                    <stop offset="100%" stop-color="#AA7C11"/>
+                                </linearGradient>
+                                <linearGradient id="csBottomFade" x1="400" y1="290" x2="400" y2="450" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#101010" stop-opacity="0"/>
+                                    <stop offset="100%" stop-color="#101010" stop-opacity="0.98"/>
+                                </linearGradient>
+                            </defs>
+
+                            <!-- Split Arena Panels -->
+                            <polygon points="0,0 440,0 360,450 0,450" fill="url(#csLeftBg)"/>
+                            <polygon points="440,0 800,0 800,450 360,450" fill="url(#csRightBg)"/>
+
+                            <!-- Arena Tactical Crates -->
+                            <g fill="#0c0c0c" stroke="#D4AF37" stroke-opacity="0.2" stroke-width="1.5">
+                                <rect x="30" y="255" width="155" height="85" rx="4"/>
+                                <rect x="65" y="195" width="105" height="60" rx="4"/>
+                                <rect x="615" y="250" width="155" height="90" rx="4"/>
+                                <rect x="640" y="190" width="105" height="60" rx="4"/>
+                            </g>
+
+                            <!-- Crossed Tactical Blades / Shields behind VS -->
+                            <g stroke="#D4AF37" stroke-opacity="0.4" stroke-width="3" stroke-linecap="round">
+                                <line x1="295" y1="115" x2="505" y2="305"/>
+                                <line x1="505" y1="115" x2="295" y2="305"/>
+                            </g>
+
+                            <!-- Gold Lightning Rift -->
+                            <path d="M442 0 L404 126 L432 136 L384 262 L414 274 L356 450" stroke="url(#goldBolt)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M442 0 L404 126 L432 136 L384 262 L414 274 L356 450" stroke="#FFF9D6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+
+                            <!-- Center 4v4 Shield & VS Emblem -->
+                            <g transform="translate(400, 210)">
+                                <path d="M0 -56 L48 -32 V12 C48 42 22 60 0 68 C-22 60 -48 42 -48 12 V-32 L0 -56 Z" fill="#0b0b0b" stroke="#FFD700" stroke-width="2.6"/>
+                                <text x="0" y="6" text-anchor="middle" fill="#FFD700" font-family="Orbitron, sans-serif" font-weight="900" font-size="24">VS</text>
+                                <text x="0" y="28" text-anchor="middle" fill="#D4AF37" font-family="Rajdhani, sans-serif" font-weight="700" font-size="13" letter-spacing="2">4V4</text>
+                            </g>
+
+                            <!-- Gold Sparks -->
+                            <circle cx="330" cy="175" r="2.2" fill="#FFE97F"/>
+                            <circle cx="475" cy="145" r="2" fill="#FFD700"/>
+                            <circle cx="358" cy="315" r="2.2" fill="#D4AF37"/>
+                            <circle cx="455" cy="295" r="2" fill="#FFE97F"/>
+
+                            <!-- Smooth Bottom Blend -->
+                            <rect width="800" height="450" fill="url(#csBottomFade)"/>
+                        </svg>
+
+                        <!-- Top Left CS Badge -->
+                        <div class="absolute top-3.5 left-3.5 flex items-center gap-2 rounded-lg border border-gold/40 bg-obsidian/85 px-3 py-1 backdrop-blur-md">
+                            <span class="h-2 w-2 rounded-full bg-gold-metallic"></span>
+                            <span class="font-orbitron text-[11px] font-bold tracking-widest text-gold-light uppercase">CS • 4v4 ARENA</span>
+                        </div>
+
+                        <!-- Top Right Pre-Book Pill -->
+                        <div class="absolute top-3.5 right-3.5 rounded-lg border border-gold/25 bg-obsidian/80 px-3 py-1 font-rajdhani text-xs font-bold tracking-wider text-gray-300 backdrop-blur-md">
+                            PRE-BOOKING OPEN
+                        </div>
+                    </div>
+
+                    <!-- CS Card Body -->
+                    <div class="flex flex-1 flex-col justify-between p-6 sm:p-7">
+                        <div>
+                            <div class="flex items-baseline gap-3">
+                                <span class="font-orbitron text-4xl font-black tracking-wider text-gold-gradient sm:text-5xl">CS</span>
+                                <h2 class="font-rajdhani text-xl font-bold tracking-[0.18em] text-gold-light uppercase sm:text-2xl">CLASH SQUAD</h2>
+                            </div>
+
+                            <p class="mt-2.5 text-sm leading-relaxed text-gray-400">
+                                Intense 4v4 close-range knockout battles. Lock in your squad for upcoming Clash Squad custom rooms and win instant cash rewards.
+                            </p>
+
+                            <!-- Specs Pills -->
+                            <div class="mt-4 flex flex-wrap gap-2">
+                                <span class="rounded-lg border border-gold/25 bg-gold/10 px-3 py-1 font-rajdhani text-xs font-bold tracking-wider text-gold-light uppercase">4v4 Squad</span>
+                                <span class="rounded-lg border border-gold/25 bg-gold/10 px-3 py-1 font-rajdhani text-xs font-bold tracking-wider text-gold-light uppercase">Fast-Paced Arena</span>
+                                <span class="rounded-lg border border-gold/25 bg-gold/10 px-3 py-1 font-rajdhani text-xs font-bold tracking-wider text-gold-light uppercase">Best of 7</span>
+                            </div>
+                        </div>
+
+                        <!-- Metallic Gold Outlined CTA -->
+                        <div class="mt-6">
+                            <button type="button" onclick="event.stopPropagation(); openRegModal('Clash Squad (CS 4v4)')" class="flex w-full items-center justify-center gap-2 rounded-xl border-2 border-gold/75 bg-transparent px-6 py-3.5 font-orbitron text-sm font-extrabold tracking-wider text-gold transition hover:bg-gold hover:text-obsidian active:scale-[0.98]">
+                                <span>PRE-BOOK CS MODE</span>
+                                <svg class="h-4 w-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 3. BR TOURNAMENT DETAILS VIEW (SPA VIEW 2)                            -->
+    <!-- ===================================================================== -->
+    <div id="brView" class="hidden view-animate">
+        <div class="mx-auto max-w-7xl px-4 pt-6 pb-20 sm:px-6 lg:px-8">
+
+            <!-- Top Action Bar -->
+            <div class="mb-8 flex flex-col items-start justify-between gap-4 border-b border-gold/20 pb-6 sm:flex-row sm:items-center">
+                <div>
+                    <button type="button" onclick="switchView('home')" class="mb-2 inline-flex items-center gap-1.5 font-rajdhani text-xs font-bold tracking-widest text-gold/80 uppercase transition hover:text-gold">
+                        <span>&larr;</span>
+                        <span>Back to Home</span>
+                    </button>
+                    <h1 class="font-orbitron text-2xl font-black tracking-wide text-gold-gradient sm:text-3xl lg:text-4xl">
+                        BATTLE ROYALE • OFFICIAL DETAILS
+                    </h1>
+                </div>
+
+                <button type="button" onclick="openRegModal('Battle Royale (BR)')" class="btn-gold w-full shrink-0 rounded-xl px-6 py-3.5 font-orbitron text-xs font-extrabold tracking-wider sm:w-auto sm:text-sm">
+                    REGISTER YOUR SQUAD
+                </button>
+            </div>
+
+            <!-- =============================================================== -->
+            <!-- SECTION A: PRIZE POOL & STAGES                                  -->
+            <!-- =============================================================== -->
+            <section class="mb-12">
+                <!-- Centerpiece Prize Pool Card -->
+                <div class="glass-gold relative overflow-hidden rounded-2xl border-2 border-gold/50 p-6 text-center shadow-[0_0_40px_rgba(255,215,0,0.12)] sm:p-10">
+                    <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(255,215,0,0.12),_transparent_68%)]"></div>
+
+                    <p class="relative font-rajdhani text-sm font-bold tracking-[0.28em] text-gold-metallic uppercase">OFFICIAL TOURNAMENT REWARD</p>
+                    <h2 class="relative mt-2 font-orbitron text-3xl font-black tracking-tight text-gold-gradient sm:text-5xl lg:text-6xl">
+                        TOTAL PRIZE POOL: ₹2,200
+                    </h2>
+
+                    <!-- Entry Fee & Mode Badges -->
+                    <div class="relative mt-5 flex flex-wrap items-center justify-center gap-3">
+                        <span class="rounded-xl border border-gold/40 bg-obsidian/90 px-4 py-2 font-rajdhani text-sm font-bold tracking-wider text-gold-light uppercase">
+                            Entry Fee: ₹25 / Squad
+                        </span>
+                        <span class="rounded-xl border border-gold/40 bg-obsidian/90 px-4 py-2 font-rajdhani text-sm font-bold tracking-wider text-gold-light uppercase">
+                            Mode: Squad (TPP)
+                        </span>
+                    </div>
+
+                    <!-- 3-Stage Progression Strip -->
+                    <div class="relative mx-auto mt-8 grid max-w-4xl grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4">
+                        <div class="rounded-xl border border-gold/25 bg-obsidian/80 p-4">
+                            <span class="font-orbitron text-[11px] font-bold tracking-widest text-gold uppercase">STAGE 1</span>
+                            <p class="mt-1 font-rajdhani text-lg font-bold text-white">Qualifiers</p>
+                            <p class="text-xs text-gray-400">Top squads advance by points</p>
+                        </div>
+                        <div class="rounded-xl border border-gold/35 bg-obsidian/80 p-4">
+                            <span class="font-orbitron text-[11px] font-bold tracking-widest text-gold uppercase">STAGE 2</span>
+                            <p class="mt-1 font-rajdhani text-lg font-bold text-white">Semi-Finals</p>
+                            <p class="text-xs text-gray-400">High-stakes lobby showdown</p>
+                        </div>
+                        <div class="rounded-xl border border-gold/60 bg-gradient-to-b from-gold/15 to-obsidian/90 p-4 shadow-[0_0_18px_rgba(255,215,0,0.12)]">
+                            <span class="font-orbitron text-[11px] font-bold tracking-widest text-gold uppercase">STAGE 3</span>
+                            <p class="mt-1 font-rajdhani text-lg font-bold text-gold-light">Grand Finals</p>
+                            <p class="text-xs text-gray-300">Battle for the ₹2,200 Pool</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =============================================================== -->
+            <!-- SECTION B: PRIZE DISTRIBUTION (TOP 5)                           -->
+            <!-- =============================================================== -->
+            <section class="mb-12">
+                <div class="mb-5 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+                    <div>
+                        <span class="font-rajdhani text-xs font-bold tracking-[0.25em] text-gold-metallic uppercase">WINNING BREAKDOWN</span>
+                        <h3 class="font-orbitron text-xl font-extrabold text-white sm:text-2xl">PRIZE DISTRIBUTION</h3>
+                    </div>
+                    <span class="inline-flex items-center gap-2 rounded-lg border border-gold/30 bg-gold/10 px-3 py-1.5 font-rajdhani text-xs font-bold tracking-wider text-gold-light uppercase">
+                        <svg class="h-4 w-4 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                        Instant UPI Payout After Result Verification
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+                    <!-- 1st Place -->
+                    <div class="glass-gold relative overflow-hidden rounded-2xl border-gold/60 p-5 text-center shadow-[0_0_24px_rgba(255,215,0,0.15)]">
+                        <div class="mx-auto mb-2 flex h-10 w-10 items-center justify-center rounded-full bg-gold/20 font-orbitron text-sm font-black text-gold">1st</div>
+                        <p class="font-rajdhani text-xs font-bold tracking-widest text-gold uppercase">Champion</p>
+                        <p class="mt-1 font-orbitron text-2xl font-black text-gold-gradient">₹700</p>
+                    </div>
+                    <!-- 2nd Place -->
+                    <div class="glass-gold rounded-2xl p-5 text-center">
+                        <div class="mx-auto mb-2 flex h-10 w-10 items-center justify-center rounded-full bg-gold/15 font-orbitron text-sm font-black text-gold-light">2nd</div>
+                        <p class="font-rajdhani text-xs font-bold tracking-widest text-gray-300 uppercase">1st Runner-Up</p>
+                        <p class="mt-1 font-orbitron text-2xl font-black text-white">₹500</p>
+                    </div>
+                    <!-- 3rd Place -->
+                    <div class="glass-gold rounded-2xl p-5 text-center">
+                        <div class="mx-auto mb-2 flex h-10 w-10 items-center justify-center rounded-full bg-gold/15 font-orbitron text-sm font-black text-gold-metallic">3rd</div>
+                        <p class="font-rajdhani text-xs font-bold tracking-widest text-gray-300 uppercase">2nd Runner-Up</p>
+                        <p class="mt-1 font-orbitron text-2xl font-black text-white">₹350</p>
+                    </div>
+                    <!-- 4th Place -->
+                    <div class="glass-gold rounded-2xl p-5 text-center">
+                        <div class="mx-auto mb-2 flex h-10 w-10 items-center justify-center rounded-full bg-white/5 font-orbitron text-sm font-black text-gray-300">4th</div>
+                        <p class="font-rajdhani text-xs font-bold tracking-widest text-gray-400 uppercase">4th Place</p>
+                        <p class="mt-1 font-orbitron text-2xl font-black text-gray-200">₹300</p>
+                    </div>
+                    <!-- 5th Place -->
+                    <div class="glass-gold rounded-2xl p-5 text-center sm:col-span-2 lg:col-span-1">
+                        <div class="mx-auto mb-2 flex h-10 w-10 items-center justify-center rounded-full bg-white/5 font-orbitron text-sm font-black text-gray-300">5th</div>
+                        <p class="font-rajdhani text-xs font-bold tracking-widest text-gray-400 uppercase">5th Place</p>
+                        <p class="mt-1 font-orbitron text-2xl font-black text-gray-200">₹250</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =============================================================== -->
+            <!-- SECTION C: RULES & REGULATIONS                                  -->
+            <!-- =============================================================== -->
+            <section class="mb-12">
+                <div class="mb-5">
+                    <span class="font-rajdhani text-xs font-bold tracking-[0.25em] text-gold-metallic uppercase">FAIR PLAY GUIDELINES</span>
+                    <h3 class="font-orbitron text-xl font-extrabold text-white sm:text-2xl">RULES &amp; REGULATIONS</h3>
+                </div>
+
+                <div class="glass-gold rounded-2xl p-6 sm:p-7">
+                    <ol class="grid grid-cols-1 gap-3.5 text-sm text-gray-300 md:grid-cols-2">
+                        <li class="flex items-start gap-3 rounded-xl border border-white/5 bg-obsidian/70 p-3.5">
+                            <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-gold/20 font-orbitron text-xs font-bold text-gold">1</span>
+                            <span><strong class="text-white">No Hacks / Panels / Configs:</strong> Any third-party scripts, headshot files, or modified APKs will lead to an instant permanent ban.</span>
+                        </li>
+                        <li class="flex items-start gap-3 rounded-xl border border-white/5 bg-obsidian/70 p-3.5">
+                            <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-gold/20 font-orbitron text-xs font-bold text-gold">2</span>
+                            <span><strong class="text-white">No Teaming:</strong> Teaming up with enemy squads inside the match is strictly prohibited and results in disqualification.</span>
+                        </li>
+                        <li class="flex items-start gap-3 rounded-xl border border-white/5 bg-obsidian/70 p-3.5">
+                            <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-gold/20 font-orbitron text-xs font-bold text-gold">3</span>
+                            <span><strong class="text-white">Mobile Devices Only:</strong> PC emulators or external triggers/keyboards are not allowed in this tournament.</span>
+                        </li>
+                        <li class="flex items-start gap-3 rounded-xl border border-white/5 bg-obsidian/70 p-3.5">
+                            <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-gold/20 font-orbitron text-xs font-bold text-gold">4</span>
+                            <span><strong class="text-white">On-Time Room Entry:</strong> Squads must join the custom room at least <strong>10 minutes</strong> before match start. No refund for late entry.</span>
+                        </li>
+                        <li class="flex items-start gap-3 rounded-xl border border-white/5 bg-obsidian/70 p-3.5">
+                            <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-gold/20 font-orbitron text-xs font-bold text-gold">5</span>
+                            <span><strong class="text-white">Mandatory Result Screenshot:</strong> IGL must submit the end-game scoreboard screenshot for kill &amp; placement points verification.</span>
+                        </li>
+                        <li class="flex items-start gap-3 rounded-xl border border-white/5 bg-obsidian/70 p-3.5">
+                            <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-gold/20 font-orbitron text-xs font-bold text-gold">6</span>
+                            <span><strong class="text-white">Final Authority:</strong> The decision of the DG Elite Organisers &amp; Anti-Cheat Team will be final and binding in all disputes.</span>
+                        </li>
+                    </ol>
+
+                    <!-- Highlighted Animated Anti-Cheat Warning Alert -->
+                    <div class="anticheat-pulse mt-6 flex flex-col items-start gap-3 rounded-xl border border-crimson/70 bg-gradient-to-r from-crimson-dark/95 via-[#1c0808] to-obsidian p-4 sm:flex-row sm:items-center">
+                        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-gold/40 bg-crimson/20 text-gold">
+                            <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4 class="font-orbitron text-xs font-extrabold tracking-wider text-gold uppercase sm:text-sm">STRICT ZERO-TOLERANCE ANTI-CHEAT POLICY</h4>
+                            <p class="mt-0.5 text-xs text-gray-300">
+                                Every match is live-spectated by our Anti-Cheat Officers. Suspicious players must provide handcam/POV if requested. Cheaters are disqualified without refund.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =============================================================== -->
+            <!-- SECTION D: CHAT SUPPORT (WHATSAPP + LIVE SUPPORT BOT)           -->
+            <!-- =============================================================== -->
+            <section class="mb-12">
+                <div class="mb-5">
+                    <span class="font-rajdhani text-xs font-bold tracking-[0.25em] text-gold-metallic uppercase">24/7 HELP DESK</span>
+                    <h3 class="font-orbitron text-xl font-extrabold text-white sm:text-2xl">CHAT SUPPORT</h3>
+                </div>
+
+                <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+
+                    <!-- Left Column: Direct WhatsApp Support -->
+                    <div class="glass-gold flex flex-col justify-between rounded-2xl p-6 sm:p-7">
+                        <div>
+                            <div class="inline-flex items-center gap-2 rounded-lg border border-gold/30 bg-gold/10 px-3 py-1 font-rajdhani text-xs font-bold tracking-wider text-gold uppercase">
+                                INSTANT SLOT BOOKING &amp; QUERIES
+                            </div>
+                            <h4 class="mt-3 font-orbitron text-xl font-extrabold text-white">Direct WhatsApp Support</h4>
+                            <p class="mt-2 text-sm leading-relaxed text-gray-400">
+                                Need to confirm your ₹25 squad entry fee, send payment screenshot, or get your custom room ID &amp; password? Message our official organiser desk directly on WhatsApp.
+                            </p>
+
+                            <div class="mt-5 space-y-2.5 rounded-xl border border-white/10 bg-obsidian/70 p-4 text-xs text-gray-300">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-gray-400">Official Number:</span>
+                                    <span class="font-orbitron font-bold text-gold">+91 81783 96544</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-gray-400">Response Time:</span>
+                                    <span class="font-semibold text-white">Under 5 Minutes</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <a href="https://wa.me/918178396544" target="_blank" rel="noopener noreferrer" class="btn-gold mt-6 flex w-full items-center justify-center gap-2.5 rounded-xl px-6 py-3.5 font-orbitron text-sm font-extrabold tracking-wider">
+                            <!-- WhatsApp Chat Icon -->
+                            <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12.031 2C6.508 2 2.016 6.492 2.016 12.016c0 1.766.461 3.49 1.336 5.012L2 22l5.105-1.338a9.97 9.97 0 004.926 1.298h.004c5.522 0 10.015-4.492 10.015-10.016C22.05 6.492 17.555 2 12.031 2zm5.825 14.184c-.246.691-1.434 1.32-1.988 1.404-.516.078-1.184.111-1.91-.121-.443-.141-1.012-.33-1.744-.646-3.074-1.326-5.082-4.426-5.236-4.631-.154-.205-1.25-1.662-1.25-3.17s.791-2.25 1.072-2.557c.281-.307.613-.385.818-.385.205 0 .41.002.588.01.189.01.441-.072.691.527.256.615.871 2.125.947 2.279.076.154.127.334.025.539-.102.205-.154.334-.307.512-.154.178-.322.398-.461.535-.154.152-.314.318-.135.625.178.307.795 1.312 1.707 2.125 1.174 1.047 2.164 1.371 2.471 1.525.307.154.486.129.666-.076.178-.205.768-.896.973-1.203.205-.307.41-.256.691-.154.281.102 1.791.846 2.098.998.307.154.512.23.588.359.076.127.076.74-.17 1.431z"/>
+                            </svg>
+                            <span>CHAT ON WHATSAPP</span>
+                        </a>
+                    </div>
+
+                    <!-- Right Column: Built-in Interactive Live Support Chat Box -->
+                    <div class="glass-gold flex flex-col overflow-hidden rounded-2xl">
+                        <!-- Chat Header -->
+                        <div class="flex items-center justify-between border-b border-gold/20 bg-obsidian/90 px-5 py-3.5">
+                            <div class="flex items-center gap-2.5">
+                                <span class="h-2.5 w-2.5 rounded-full bg-gold shadow-[0_0_8px_#FFD700]"></span>
+                                <span class="font-orbitron text-xs font-bold tracking-wider text-white uppercase">DG Elite Live Support</span>
+                            </div>
+                            <a href="https://wa.me/918178396544" target="_blank" rel="noopener noreferrer" class="font-rajdhani text-xs font-bold tracking-wider text-gold underline hover:text-gold-light">
+                                Talk to Human &rarr;
+                            </a>
+                        </div>
+
+                        <!-- Chat Messages Container -->
+                        <div id="chatMessages" class="chat-scroll flex h-60 flex-col gap-3 overflow-y-auto bg-obsidian/60 p-4 text-xs">
+                            <div class="max-w-[85%] self-start rounded-xl rounded-tl-none border border-gold/25 bg-obsidian-card px-3.5 py-2.5 text-gray-200">
+                                <span class="block font-rajdhani text-[10px] font-bold tracking-wider text-gold uppercase">DG Support Bot</span>
+                                Welcome to <strong>DG ELITE TOURNAMENT</strong>! Niche diye gaye quick questions par click karein ya apna sawaal type karein.
+                            </div>
+                        </div>
+
+                        <!-- Quick FAQ Chips -->
+                        <div class="flex flex-wrap gap-1.5 border-t border-white/10 bg-obsidian/80 px-4 py-2.5">
+                            <button type="button" onclick="sendQuickFaq('Entry Fee & UPI?')" class="rounded-lg border border-gold/30 bg-gold/10 px-2.5 py-1 font-rajdhani text-xs font-bold text-gold-light transition hover:bg-gold hover:text-obsidian">Entry Fee &amp; UPI?</button>
+                            <button type="button" onclick="sendQuickFaq('Room ID kab milega?')" class="rounded-lg border border-gold/30 bg-gold/10 px-2.5 py-1 font-rajdhani text-xs font-bold text-gold-light transition hover:bg-gold hover:text-obsidian">Room ID kab milega?</button>
+                            <button type="button" onclick="sendQuickFaq('Prize payout time?')" class="rounded-lg border border-gold/30 bg-gold/10 px-2.5 py-1 font-rajdhani text-xs font-bold text-gold-light transition hover:bg-gold hover:text-obsidian">Prize payout time?</button>
+                            <button type="button" onclick="sendQuickFaq('Hacker report kaise karein?')" class="rounded-lg border border-gold/30 bg-gold/10 px-2.5 py-1 font-rajdhani text-xs font-bold text-gold-light transition hover:bg-gold hover:text-obsidian">Hacker report kaise karein?</button>
+                        </div>
+
+                        <!-- Chat Input Form -->
+                        <form onsubmit="handleChatSubmit(event)" class="flex items-center gap-2 border-t border-gold/20 bg-obsidian p-3">
+                            <input id="chatInput" type="text" placeholder="Type your message..." autocomplete="off" class="w-full rounded-xl border border-white/15 bg-obsidian-card px-3.5 py-2 text-xs text-white placeholder-gray-500 outline-none focus:border-gold">
+                            <button type="submit" class="btn-gold shrink-0 rounded-xl px-4 py-2 font-orbitron text-xs font-extrabold">SEND</button>
+                        </form>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- =============================================================== -->
+            <!-- SECTION E: TEAM MANAGEMENT                                      -->
+            <!-- =============================================================== -->
+            <section>
+                <div class="mb-5">
+                    <span class="font-rajdhani text-xs font-bold tracking-[0.25em] text-gold-metallic uppercase">OFFICIAL CREW</span>
+                    <h3 class="font-orbitron text-xl font-extrabold text-white sm:text-2xl">TEAM MANAGEMENT</h3>
+                </div>
+
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                    <!-- 1. DG NINJA -->
+                    <div class="glass-gold flex items-center gap-4 rounded-2xl p-5 transition hover:border-gold/60">
+                        <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-gold/40 bg-gold/15 font-orbitron text-sm font-black text-gold">DN</div>
+                        <div>
+                            <h4 class="font-orbitron text-sm font-extrabold text-gold-light">DG NINJA</h4>
+                            <p class="mt-0.5 font-rajdhani text-xs font-bold tracking-wider text-gray-400 uppercase">Head Organiser</p>
+                        </div>
+                    </div>
+
+                    <!-- 2. SHIVAM (DON) -->
+                    <div class="glass-gold flex items-center gap-4 rounded-2xl p-5 transition hover:border-gold/60">
+                        <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-gold/40 bg-gold/15 font-orbitron text-sm font-black text-gold">SD</div>
+                        <div>
+                            <h4 class="font-orbitron text-sm font-extrabold text-gold-light">SHIVAM (DON)</h4>
+                            <p class="mt-0.5 font-rajdhani text-xs font-bold tracking-wider text-gray-400 uppercase">Lead Organiser</p>
+                        </div>
+                    </div>
+
+                    <!-- 3. GAUTAM (DARK LORD) -->
+                    <div class="glass-gold flex items-center gap-4 rounded-2xl p-5 transition hover:border-gold/60">
+                        <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-gold/40 bg-gold/15 font-orbitron text-sm font-black text-gold">GD</div>
+                        <div>
+                            <h4 class="font-orbitron text-sm font-extrabold text-gold-light">GAUTAM (DARK LORD)</h4>
+                            <p class="mt-0.5 font-rajdhani text-xs font-bold tracking-wider text-gray-400 uppercase">Anti-Cheat Officer</p>
+                        </div>
+                    </div>
+
+                    <!-- 4. SUMAN -->
+                    <div class="glass-gold flex items-center gap-4 rounded-2xl p-5 transition hover:border-gold/60">
+                        <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-gold/40 bg-gold/15 font-orbitron text-sm font-black text-gold">SM</div>
+                        <div>
+                            <h4 class="font-orbitron text-sm font-extrabold text-gold-light">SUMAN</h4>
+                            <p class="mt-0.5 font-rajdhani text-xs font-bold tracking-wider text-gray-400 uppercase">Junior Anti-Cheat Officer</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 2: EMAIL-CONNECTED SQUAD REGISTRATION MODAL                     -->
+    <!-- ===================================================================== -->
+    <div id="regModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 p-4 backdrop-blur-sm" aria-modal="true" role="dialog">
+        <div class="glass-gold relative w-full max-w-lg overflow-hidden rounded-2xl border-gold/50 shadow-2xl">
+            <div class="flex items-center justify-between border-b border-gold/20 px-6 py-4">
+                <div>
+                    <span id="regModalBadge" class="font-rajdhani text-[11px] font-bold tracking-widest text-gold uppercase">DG ELITE • OFFICIAL REGISTRATION</span>
+                    <h3 class="font-orbitron text-lg font-extrabold text-white">REGISTER YOUR SQUAD</h3>
+                </div>
+                <button type="button" onclick="closeRegModal()" aria-label="Close Registration Modal" class="flex h-9 w-9 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-gray-400 hover:border-gold hover:text-gold">
+                    &times;
+                </button>
+            </div>
+
+            <div class="max-h-[82vh] overflow-y-auto p-6">
+                <!-- FORM VIEW -->
+                <form id="brRegForm" onsubmit="handleRegSubmit(event)" class="space-y-4">
+                    <!-- Hidden Web3Forms Metadata -->
+                    <input type="hidden" id="w3fSubject" name="subject" value="New Squad Registration - DG Elite Tournament">
+                    <input type="hidden" id="w3fFromName" name="from_name" value="DG Elite Tournament Website">
+
+                    <!-- Tournament Mode -->
+                    <div>
+                        <label for="tournamentMode" class="mb-1 block font-rajdhani text-xs font-bold tracking-wider text-gold-light uppercase">Tournament Mode *</label>
+                        <select id="tournamentMode" required class="w-full rounded-xl border border-white/15 bg-obsidian px-4 py-2.5 text-sm text-white outline-none focus:border-gold">
+                            <option value="Battle Royale (BR)">Battle Royale (BR) — ₹25 / Squad</option>
+                            <option value="Clash Squad (CS 4v4)">Clash Squad (CS 4v4) — Pre-Booking</option>
+                        </select>
+                    </div>
+
+                    <!-- Squad Name -->
+                    <div>
+                        <label for="squadName" class="mb-1 block font-rajdhani text-xs font-bold tracking-wider text-gold-light uppercase">Squad / Team Name *</label>
+                        <input id="squadName" type="text" required placeholder="e.g., DG ELITE SQUAD" class="w-full rounded-xl border border-white/15 bg-obsidian px-4 py-2.5 text-sm text-white placeholder-gray-500 outline-none focus:border-gold">
+                    </div>
+
+                    <!-- Captain Name & WhatsApp/Phone -->
+                    <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                        <div>
+                            <label for="captainName" class="mb-1 block font-rajdhani text-xs font-bold tracking-wider text-gold-light uppercase">Captain Name *</label>
+                            <input id="captainName" type="text" required placeholder="Captain Full Name" class="w-full rounded-xl border border-white/15 bg-obsidian px-4 py-2.5 text-sm text-white placeholder-gray-500 outline-none focus:border-gold">
+                        </div>
+                        <div>
+                            <label for="waNumber" class="mb-1 block font-rajdhani text-xs font-bold tracking-wider text-gold-light uppercase">Captain WhatsApp / Phone *</label>
+                            <input id="waNumber" type="tel" required placeholder="+91 98765 43210" class="w-full rounded-xl border border-white/15 bg-obsidian px-4 py-2.5 text-sm text-white placeholder-gray-500 outline-none focus:border-gold">
+                        </div>
+                    </div>
+
+                    <!-- Captain Email -->
+                    <div>
+                        <label for="captainEmail" class="mb-1 block font-rajdhani text-xs font-bold tracking-wider text-gold-light uppercase">Captain Email *</label>
+                        <input id="captainEmail" type="email" required placeholder="captain@example.com" class="w-full rounded-xl border border-white/15 bg-obsidian px-4 py-2.5 text-sm text-white placeholder-gray-500 outline-none focus:border-gold">
+                    </div>
+
+                    <!-- Players 1, 2, 3, 4 UID/IGN -->
+                    <div class="space-y-2.5 rounded-xl border border-gold/20 bg-obsidian/60 p-3.5">
+                        <span class="block font-rajdhani text-xs font-bold tracking-wider text-gold uppercase">Squad Roster (UID / IGN) *</span>
+                        <input id="player1" type="text" required placeholder="Player 1 (Captain) UID / IGN (e.g., DG_Ninja - 1234567890)" class="w-full rounded-xl border border-white/15 bg-obsidian px-3.5 py-2 text-sm text-white placeholder-gray-500 outline-none focus:border-gold">
+                        <input id="player2" type="text" required placeholder="Player 2 UID / IGN" class="w-full rounded-xl border border-white/15 bg-obsidian px-3.5 py-2 text-sm text-white placeholder-gray-500 outline-none focus:border-gold">
+                        <input id="player3" type="text" required placeholder="Player 3 UID / IGN" class="w-full rounded-xl border border-white/15 bg-obsidian px-3.5 py-2 text-sm text-white placeholder-gray-500 outline-none focus:border-gold">
+                        <input id="player4" type="text" required placeholder="Player 4 UID / IGN" class="w-full rounded-xl border border-white/15 bg-obsidian px-3.5 py-2 text-sm text-white placeholder-gray-500 outline-none focus:border-gold">
+                    </div>
+
+                    <!-- Error Fallback Box (Hidden by default) -->
+                    <div id="regErrorBox" class="hidden rounded-xl border border-crimson/60 bg-crimson-dark/80 p-4 text-xs text-gray-200">
+                        <p class="font-orbitron font-bold text-gold">Network Issue Detected</p>
+                        <p class="mt-1">Direct email server unreachable right now. Click below to send your registration instantly via your Email App:</p>
+                        <a id="mailtoFallbackBtn" href="mailto:dgelitetournament@gmail.com" class="btn-gold mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 font-orbitron text-xs font-extrabold">
+                            SEND VIA EMAIL APP &rarr;
+                        </a>
+                    </div>
+
+                    <!-- Submit Button with Loading Spinner -->
+                    <button id="regSubmitBtn" type="submit" class="btn-gold mt-2 flex w-full items-center justify-center gap-2 rounded-xl py-3.5 font-orbitron text-sm font-extrabold tracking-wider disabled:cursor-not-allowed disabled:opacity-70">
+                        <svg id="regSpinner" class="hidden h-4 w-4 animate-spin text-obsidian" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+                        </svg>
+                        <span id="regSubmitText">SUBMIT REGISTRATION</span>
+                    </button>
+                </form>
+
+                <!-- IN-MODAL SUCCESS CONFIRMATION VIEW -->
+                <div id="regSuccessView" class="hidden text-center py-3">
+                    <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full border-2 border-gold bg-gold/15 text-gold shadow-[0_0_25px_rgba(255,215,0,0.3)]">
+                        <svg class="h-8 w-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
+                        </svg>
+                    </div>
+                    <h4 class="mt-4 font-orbitron text-xl font-black text-gold-gradient">REGISTRATION SENT!</h4>
+                    <p class="mt-1.5 text-xs text-gray-300">
+                        Your squad details have been emailed to <strong class="text-gold-light">dgelitetournament@gmail.com</strong>.
+                    </p>
+
+                    <div id="regSummaryBox" class="mt-5 space-y-1.5 rounded-xl border border-gold/25 bg-obsidian/80 p-4 text-left text-xs text-gray-300"></div>
+
+                    <div class="mt-5 flex flex-col gap-2.5 sm:flex-row">
+                        <a id="successWaBtn" href="https://wa.me/918178396544" target="_blank" rel="noopener noreferrer" class="btn-gold flex flex-1 items-center justify-center gap-2 rounded-xl px-4 py-3 font-orbitron text-xs font-extrabold tracking-wider">
+                            CONFIRM ON WHATSAPP &rarr;
+                        </a>
+                        <button type="button" onclick="closeRegModal()" class="rounded-xl border border-gold/40 bg-obsidian px-5 py-3 font-orbitron text-xs font-bold text-gold transition hover:bg-gold/10">
+                            DONE
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- GOLD CONFIRMATION TOAST WITH WHATSAPP HANDOFF                         -->
+    <!-- ===================================================================== -->
+    <div id="goldToast" class="pointer-events-none fixed right-4 bottom-5 z-50 w-[92vw] max-w-sm translate-y-8 rounded-2xl border border-gold/60 bg-obsidian-card/95 p-4 opacity-0 shadow-[0_12px_35px_rgba(0,0,0,0.8)] backdrop-blur-md transition-all duration-300">
+        <div class="flex items-start gap-3">
+            <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gold/20 text-gold">
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
+                </svg>
+            </div>
+            <div class="flex-1">
+                <p id="toastHeading" class="font-orbitron text-xs font-extrabold text-gold">Squad Registered!</p>
+                <p id="toastBody" class="mt-0.5 text-xs text-gray-300">Send details on WhatsApp to confirm your ₹25 slot.</p>
+                <a id="toastWaLink" href="https://wa.me/918178396544" target="_blank" rel="noopener noreferrer" class="mt-2.5 inline-flex items-center gap-1.5 rounded-lg bg-gold px-3 py-1.5 font-orbitron text-[11px] font-extrabold text-obsidian transition hover:bg-gold-light">
+                    SEND TO WHATSAPP &rarr;
+                </a>
+            </div>
+            <button type="button" onclick="hideToast()" class="text-gray-400 hover:text-white">&times;</button>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT: SPA NAVIGATION, MODALS, LIVE CHAT & FORM                  -->
+    <!-- ===================================================================== -->
+    <script>
+        const WHATSAPP_URL = 'https://wa.me/918178396544';
+        const ORGANISER_EMAIL = 'dgelitetournament@gmail.com';
+        const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
+        const WEB3FORMS_ACCESS_KEY = 'fbb05a66-09c5-49be-84d0-75f91a81380a';
+
+        // SPA View Elements
+        const homeView = document.getElementById('homeView');
+        const brView = document.getElementById('brView');
+        const navBackBtn = document.getElementById('navBackBtn');
+
+        // Modal & Registration Form Elements
+        const regModal = document.getElementById('regModal');
+        const brRegForm = document.getElementById('brRegForm');
+        const regSuccessView = document.getElementById('regSuccessView');
+        const regSummaryBox = document.getElementById('regSummaryBox');
+        const successWaBtn = document.getElementById('successWaBtn');
+        const regSubmitBtn = document.getElementById('regSubmitBtn');
+        const regSpinner = document.getElementById('regSpinner');
+        const regSubmitText = document.getElementById('regSubmitText');
+        const regErrorBox = document.getElementById('regErrorBox');
+        const mailtoFallbackBtn = document.getElementById('mailtoFallbackBtn');
+        const tournamentModeSelect = document.getElementById('tournamentMode');
+
+        // Toast Elements
+        const goldToast = document.getElementById('goldToast');
+        const toastHeading = document.getElementById('toastHeading');
+        const toastBody = document.getElementById('toastBody');
+        const toastWaLink = document.getElementById('toastWaLink');
+        let toastTimer = null;
+
+        // Live Chat Elements
+        const chatMessages = document.getElementById('chatMessages');
+        const chatInput = document.getElementById('chatInput');
+
+        // -------------------------------------------------------------------
+        // 1. SPA VIEW NAVIGATION (HOME <-> BR DETAILS)
+        // -------------------------------------------------------------------
+        function switchView(view) {
+            if (view === 'br') {
+                homeView.classList.add('hidden');
+                brView.classList.remove('hidden');
+                navBackBtn.classList.remove('hidden');
+                navBackBtn.classList.add('inline-flex');
+            } else {
+                brView.classList.add('hidden');
+                homeView.classList.remove('hidden');
+                navBackBtn.classList.add('hidden');
+                navBackBtn.classList.remove('inline-flex');
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // -------------------------------------------------------------------
+        // 2. EMAIL-CONNECTED SQUAD REGISTRATION MODAL (BR & CS)
+        // -------------------------------------------------------------------
+        function openCsModal() {
+            openRegModal('Clash Squad (CS 4v4)');
+        }
+
+        function openRegModal(defaultMode = 'Battle Royale (BR)') {
+            if (!regModal) return;
+            brRegForm.classList.remove('hidden');
+            regSuccessView.classList.add('hidden');
+            regErrorBox.classList.add('hidden');
+            if (tournamentModeSelect) {
+                tournamentModeSelect.value = defaultMode;
+            }
+            regModal.classList.remove('hidden');
+            regModal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeRegModal() {
+            if (!regModal) return;
+            regModal.classList.add('hidden');
+            regModal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        // Close modal on backdrop click or Escape key (null-safe)
+        if (regModal) {
+            regModal.addEventListener('click', (e) => {
+                if (e.target === regModal) {
+                    closeRegModal();
+                }
+            });
+        }
+        // Handle Squad Registration Submission -> Real Email via Web3Forms AJAX
+        async function handleRegSubmit(event) {
+            event.preventDefault();
+            regErrorBox.classList.add('hidden');
+
+            const mode = tournamentModeSelect.value;
+            const squad = document.getElementById('squadName').value.trim();
+            const captainName = document.getElementById('captainName').value.trim();
+            const wa = document.getElementById('waNumber').value.trim();
+            const captainEmail = document.getElementById('captainEmail').value.trim();
+            const p1 = document.getElementById('player1').value.trim();
+            const p2 = document.getElementById('player2').value.trim();
+            const p3 = document.getElementById('player3').value.trim();
+            const p4 = document.getElementById('player4').value.trim();
+            const subject = document.getElementById('w3fSubject').value;
+            const fromName = document.getElementById('w3fFromName').value;
+
+            const payload = {
+                access_key: WEB3FORMS_ACCESS_KEY,
+                subject: `${subject} (${squad})`,
+                from_name: fromName,
+                email: captainEmail,
+                'Tournament Mode': mode,
+                'Squad Name': squad,
+                'Captain Name': captainName,
+                'Captain WhatsApp / Phone': wa,
+                'Captain Email': captainEmail,
+                'Player 1 (Captain) UID / IGN': p1,
+                'Player 2 UID / IGN': p2,
+                'Player 3 UID / IGN': p3,
+                'Player 4 UID / IGN': p4
+            };
+
+            const plainTextBody =
+                `DG ELITE TOURNAMENT REGISTRATION\n` +
+                `Mode: ${mode}\n` +
+                `Squad: ${squad}\n` +
+                `Captain: ${captainName}\n` +
+                `WhatsApp: ${wa}\n` +
+                `Email: ${captainEmail}\n` +
+                `Player 1 (Captain): ${p1}\n` +
+                `Player 2: ${p2}\n` +
+                `Player 3: ${p3}\n` +
+                `Player 4: ${p4}`;
+
+            const waHref = `${WHATSAPP_URL}?text=${encodeURIComponent(plainTextBody)}`;
+            const mailtoHref = `mailto:${ORGANISER_EMAIL}?subject=${encodeURIComponent('New Squad Registration - ' + squad)}&body=${encodeURIComponent(plainTextBody)}`;
+
+            // Show Loading Spinner
+            regSubmitBtn.disabled = true;
+            regSpinner.classList.remove('hidden');
+            regSubmitText.textContent = 'Sending Registration...';
+
+            try {
+                const response = await fetch(WEB3FORMS_ENDPOINT, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                const data = await response.json();
+
+                if (!response.ok || !data.success) {
+                    throw new Error(data.message || 'Web3Forms submission failed');
+                }
+
+                // Populate In-Modal Success Summary
+                regSummaryBox.innerHTML = `
+                    <p><span class="text-gray-400">Mode:</span> <strong class="text-gold-light">${mode}</strong></p>
+                    <p><span class="text-gray-400">Squad:</span> <strong class="text-white">${squad}</strong></p>
+                    <p><span class="text-gray-400">Captain:</span> <strong class="text-white">${captainName} (${wa})</strong></p>
+                    <p><span class="text-gray-400">Email:</span> <strong class="text-white">${captainEmail}</strong></p>
+                `;
+                successWaBtn.href = waHref;
+
+                brRegForm.reset();
+                brRegForm.classList.add('hidden');
+                regSuccessView.classList.remove('hidden');
+
+                showToast(
+                    'Registration Sent!',
+                    `Squad "${squad}" emailed to ${ORGANISER_EMAIL}!`,
+                    waHref
+                );
+            } catch (err) {
+                console.error('Registration email error:', err);
+                mailtoFallbackBtn.href = mailtoHref;
+                regErrorBox.classList.remove('hidden');
+            } finally {
+                regSubmitBtn.disabled = false;
+                regSpinner.classList.add('hidden');
+                regSubmitText.textContent = 'SUBMIT REGISTRATION';
+            }
+        }
+
+        // -------------------------------------------------------------------
+        // 3. GOLD TOAST NOTIFICATION
+        // -------------------------------------------------------------------
+        function showToast(title, body, waHref) {
+            toastHeading.textContent = title;
+            toastBody.textContent = body;
+            toastWaLink.href = waHref || WHATSAPP_URL;
+
+            goldToast.classList.remove('pointer-events-none', 'opacity-0', 'translate-y-8');
+            goldToast.classList.add('pointer-events-auto', 'opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(hideToast, 9000);
+        }
+
+        function hideToast() {
+            goldToast.classList.add('pointer-events-none', 'opacity-0', 'translate-y-8');
+            goldToast.classList.remove('pointer-events-auto', 'opacity-100', 'translate-y-0');
+        }
+
+        // -------------------------------------------------------------------
+        // 5. INTERACTIVE LIVE SUPPORT CHAT BOX
+        // -------------------------------------------------------------------
+        const FAQ_REPLIES = {
+            'entry': 'BR Squad Entry Fee sirf ₹25 / Squad hai. UPI payment aur slot confirmation ke liye WhatsApp (+91 81783 96544) par message karein.',
+            'upi': 'BR Squad Entry Fee sirf ₹25 / Squad hai. UPI details aapko WhatsApp (+91 81783 96544) par instantly mil jayengi.',
+            'room': 'Custom Room ID aur Password match start hone se 15 minutes pehle registered WhatsApp group/number par share kiya jata hai.',
+            'prize': 'Total Prize Pool ₹2,200 hai (1st: ₹700, 2nd: ₹500, 3rd: ₹350, 4th: ₹300, 5th: ₹250). Result verification ke turant baad UPI payout hota hai.',
+            'payout': 'Result screenshot verify hone ke turant baad winners ko instant UPI payout bhej diya jata hai.',
+            'hacker': 'Agar koi player suspicious lage toh clip/screenshot ke saath hamare Anti-Cheat Officers (Gautam / Suman) ko WhatsApp par report karein. Zero-tolerance policy hai!'
+        };
+
+        function appendChatMessage(sender, text, isUser = false) {
+            const bubble = document.createElement('div');
+            bubble.className = isUser
+                ? 'max-w-[85%] self-end rounded-xl rounded-tr-none bg-gold px-3.5 py-2 text-obsidian font-medium'
+                : 'max-w-[85%] self-start rounded-xl rounded-tl-none border border-gold/25 bg-obsidian-card px-3.5 py-2.5 text-gray-200';
+
+            if (!isUser) {
+                bubble.innerHTML = `<span class="block font-rajdhani text-[10px] font-bold tracking-wider text-gold uppercase">${sender}</span>${text}`;
+            } else {
+                bubble.textContent = text;
+            }
+
+            chatMessages.appendChild(bubble);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function getAutoReply(message) {
+            const lower = message.toLowerCase();
+            if (lower.includes('entry') || lower.includes('fee')) return FAQ_REPLIES.entry;
+            if (lower.includes('upi')) return FAQ_REPLIES.upi;
+            if (lower.includes('room') || lower.includes('id') || lower.includes('pass')) return FAQ_REPLIES.room;
+            if (lower.includes('prize') || lower.includes('payout')) return FAQ_REPLIES.prize;
+            if (lower.includes('hacker') || lower.includes('report') || lower.includes('cheat')) return FAQ_REPLIES.hacker;
+            return `Aapke message ke liye shukriya! Direct fast help ke liye <a href="${WHATSAPP_URL}" target="_blank" rel="noopener noreferrer" class="text-gold underline font-bold">WhatsApp Support</a> par connect karein.`;
+        }
+
+        function sendQuickFaq(question) {
+            appendChatMessage('You', question, true);
+            setTimeout(() => {
+                appendChatMessage('DG Support Bot', getAutoReply(question), false);
+            }, 350);
+        }
+
+        function handleChatSubmit(event) {
+            event.preventDefault();
+            const text = chatInput.value.trim();
+            if (!text) return;
+
+            appendChatMessage('You', text, true);
+            chatInput.value = '';
+
+            setTimeout(() => {
+                appendChatMessage('DG Support Bot', getAutoReply(text), false);
+            }, 400);
+        }
+    </script>
+</body>
+</html>
