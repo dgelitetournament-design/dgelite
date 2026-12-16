@@ -1,0 +1,1502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DG ELITE TOURNAMENT | Free Fire MAX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Orbitron:wght@600;800;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #070709;
+      --bg-card: rgba(18, 18, 22, 0.85);
+      --gold-1: #bf953f;
+      --gold-2: #fcf6ba;
+      --gold-3: #b38728;
+      --gold-4: #fbf5b7;
+      --gold-5: #aa771c;
+      --gold-grad: linear-gradient(135deg, #bf953f 0%, #fcf6ba 35%, #b38728 65%, #aa771c 100%);
+      --border-gold: rgba(212, 175, 55, 0.35);
+      --text-main: #f4f1ea;
+      --text-muted: #a69e8e;
+      --danger: #ff3b3b;
+      --success: #22c55e;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(191, 149, 63, 0.14), transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(179, 135, 40, 0.12), transparent 45%);
+      color: var(--text-main);
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Gold Gradient Text */
+    .gold-text {
+      background: var(--gold-grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 6%;
+      background: rgba(7, 7, 9, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-gold);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--gold-grad);
+      color: #070709;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      font-size: 15px;
+      box-shadow: 0 0 18px rgba(212, 175, 55, 0.4);
+    }
+
+    .brand-name {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 1.5px;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-gold {
+      background: var(--gold-grad);
+      color: #070709;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 800;
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 22px rgba(212, 175, 55, 0.45);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #fcf6ba;
+      border: 1px solid var(--border-gold);
+      padding: 9px 18px;
+      border-radius: 8px;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 600;
+      font-size: 0.78rem;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-outline:hover {
+      background: rgba(212, 175, 55, 0.12);
+      border-color: #fcf6ba;
+    }
+
+    .btn-insta {
+      background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+      color: #ffffff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 800;
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .btn-insta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(220, 39, 67, 0.45);
+    }
+
+    /* Views */
+    .view {
+      display: none;
+      animation: fadeIn 0.35s ease;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 48px 6% 30px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      padding: 6px 16px;
+      border: 1px solid var(--border-gold);
+      border-radius: 999px;
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #fcf6ba;
+      background: rgba(191, 149, 63, 0.1);
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2rem, 5vw, 3.6rem);
+      font-weight: 900;
+      letter-spacing: 2px;
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      max-width: 640px;
+      margin: 0 auto;
+      font-size: 0.96rem;
+    }
+
+    /* Mode Cards Grid */
+    .modes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 28px;
+      max-width: 1120px;
+      margin: 26px auto 70px;
+      padding: 0 6%;
+    }
+
+    .mode-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .mode-card:hover {
+      transform: translateY(-6px);
+      border-color: #fcf6ba;
+      box-shadow: 0 18px 45px rgba(191, 149, 63, 0.22);
+    }
+
+    .mode-banner {
+      position: relative;
+      height: 230px;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border-gold);
+      background: #0d0d11;
+    }
+
+    .mode-banner svg,
+    .mode-banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.45s ease;
+    }
+
+    .mode-card:hover .mode-banner svg,
+    .mode-card:hover .mode-banner img {
+      transform: scale(1.05);
+    }
+
+    .mode-pill {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: rgba(7, 7, 9, 0.85);
+      border: 1px solid var(--border-gold);
+      color: #fcf6ba;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 1.5px;
+      z-index: 2;
+    }
+
+    .mode-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .mode-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 900;
+      letter-spacing: 1px;
+    }
+
+    .mode-desc {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      line-height: 1.55;
+      flex: 1;
+      margin-bottom: 6px;
+    }
+
+    /* Season Cards & Modal Table */
+    .season-card {
+      cursor: pointer;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .season-card:hover {
+      transform: translateY(-4px);
+      border-color: #fcf6ba;
+      box-shadow: 0 12px 28px rgba(191, 149, 63, 0.2);
+    }
+
+    .standings-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 0.82rem;
+    }
+
+    .standings-table th,
+    .standings-table td {
+      padding: 9px 10px;
+      text-align: left;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    }
+
+    .standings-table th {
+      color: #fcf6ba;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.8px;
+      background: rgba(191, 149, 63, 0.12);
+    }
+
+    .standings-table tr:first-child td {
+      color: #fcf6ba;
+      font-weight: 600;
+    }
+
+    /* BR Details View */
+    .details-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 30px 6% 80px;
+    }
+
+    .details-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border-gold);
+    }
+
+    .section-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-block {
+      margin-bottom: 42px;
+    }
+
+    /* Prize Overview Cards */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .glass-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 14px;
+      padding: 20px;
+      backdrop-filter: blur(10px);
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .stat-value {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.7rem;
+      font-weight: 900;
+    }
+
+    /* Prize Distribution Table */
+    .prize-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 14px;
+    }
+
+    .prize-item {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border-gold);
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .prize-item.top-1 {
+      background: linear-gradient(180deg, rgba(191, 149, 63, 0.22), rgba(18, 18, 22, 0.9));
+      border-color: #fcf6ba;
+    }
+
+    .prize-rank {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.85rem;
+      color: #fcf6ba;
+      margin-bottom: 6px;
+    }
+
+    .prize-amt {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 900;
+    }
+
+    .upi-note {
+      margin-top: 14px;
+      font-size: 0.85rem;
+      color: #d6cba8;
+      background: rgba(191, 149, 63, 0.09);
+      border-left: 3px solid #bf953f;
+      padding: 10px 14px;
+      border-radius: 6px;
+    }
+
+    /* Rules & Anti-Cheat */
+    .rules-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .rules-list li {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      color: #e8e2d5;
+    }
+
+    .anticheat-box {
+      margin-top: 18px;
+      padding: 18px 20px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 59, 59, 0.65);
+      background: rgba(255, 59, 59, 0.08);
+      animation: pulseRed 2.4s infinite;
+    }
+
+    @keyframes pulseRed {
+      0%, 100% { box-shadow: 0 0 0 rgba(255, 59, 59, 0.25); }
+      50% { box-shadow: 0 0 22px rgba(255, 59, 59, 0.35); }
+    }
+
+    .anticheat-box h4 {
+      color: #ff6b6b;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+    }
+
+    /* Team Management */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .team-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 14px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--gold-grad);
+      color: #070709;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      font-size: 1.1rem;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 12px;
+    }
+
+    .team-name {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1rem;
+      font-weight: 800;
+      color: #fcf6ba;
+    }
+
+    .team-role {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Chat Support */
+    .support-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .chat-box {
+      display: flex;
+      flex-direction: column;
+      height: 330px;
+    }
+
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-right: 4px;
+      margin-bottom: 12px;
+    }
+
+    .msg {
+      max-width: 85%;
+      padding: 9px 13px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      line-height: 1.45;
+    }
+
+    .msg.bot {
+      align-self: flex-start;
+      background: rgba(191, 149, 63, 0.14);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+    }
+
+    .msg.user {
+      align-self: flex-end;
+      background: #bf953f;
+      color: #070709;
+      font-weight: 600;
+    }
+
+    .faq-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .chip {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-gold);
+      color: #fcf6ba;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      cursor: pointer;
+    }
+
+    .chip:hover {
+      background: rgba(191, 149, 63, 0.25);
+    }
+
+    .chat-input-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .chat-input-row input {
+      flex: 1;
+      background: #0d0d11;
+      border: 1px solid var(--border-gold);
+      color: var(--text-main);
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      outline: none;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.82);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 16px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 540px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #101015;
+      border: 1px solid var(--border-gold);
+      border-radius: 16px;
+      padding: 26px;
+      position: relative;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      background: transparent;
+      border: none;
+      color: #fcf6ba;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 520px) {
+      .form-row-2 { grid-template-columns: 1fr; }
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.78rem;
+      color: #fcf6ba;
+      margin-bottom: 5px;
+      letter-spacing: 0.5px;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      background: #08080b;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      color: var(--text-main);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      outline: none;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      border-color: #fcf6ba;
+    }
+
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border: 2.5px solid #070709;
+      border-top-color: transparent;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: none;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .confirm-box {
+      display: none;
+      text-align: center;
+      padding: 18px 8px;
+    }
+
+    .confirm-box.show {
+      display: block;
+    }
+
+    .fallback-box {
+      display: none;
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 8px;
+      background: rgba(255, 59, 59, 0.1);
+      border: 1px solid rgba(255, 59, 59, 0.45);
+      font-size: 0.82rem;
+      text-align: center;
+    }
+
+    /* Gold Toast */
+    .gold-toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      max-width: 340px;
+      background: #121217;
+      border: 1px solid #fcf6ba;
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.65);
+      z-index: 1200;
+      display: none;
+    }
+
+    .gold-toast.show {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    footer {
+      text-align: center;
+      padding: 26px 6%;
+      border-top: 1px solid rgba(212, 175, 55, 0.2);
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="brand" onclick="switchView('homeView')">
+      <div class="brand-badge">DG</div>
+      <div class="brand-name gold-text">DG ELITE TOURNAMENT</div>
+    </div>
+    <div class="nav-actions">
+      <a class="btn-insta" href="https://www.instagram.com/dg_elite_tournament/" target="_blank" rel="noopener">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+        </svg>
+        INSTA
+      </a>
+    </div>
+  </nav>
+
+  <!-- ==================== HOME VIEW ==================== -->
+  <main id="homeView" class="view active">
+    <section class="hero">
+      <div class="hero-tag">Official Free Fire MAX Esports Arena</div>
+      <h1><span class="gold-text">DG ELITE</span> TOURNAMENT</h1>
+      <p>Choose your battleground. Compete against top squads in Obsidian &amp; Gold championship lobbies for real cash prizes and instant UPI payouts.</p>
+    </section>
+
+    <section class="modes-grid">
+      <!-- BR MODE CARD -->
+      <article class="mode-card" onclick="switchView('brView')">
+        <div class="mode-banner">
+          <span class="mode-pill">48 PLAYERS • SQUAD</span>
+          <!-- APNI KHUD KI BR IMAGE LAGANE KE LIYE NEECHE WALA SVG HATA KAR YE LINE UNCOMMENT KAREIN:
+          <img src="YOUR_FREE_FIRE_BR_IMAGE_URL" alt="Free Fire BR Mode" />
+          -->
+          <svg viewBox="0 0 600 320" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="brBg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#1a1204"/>
+                <stop offset="55%" stop-color="#0b0b0f"/>
+                <stop offset="100%" stop-color="#2b1d06"/>
+              </linearGradient>
+              <linearGradient id="brGold" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#bf953f"/>
+                <stop offset="50%" stop-color="#fcf6ba"/>
+                <stop offset="100%" stop-color="#aa771c"/>
+              </linearGradient>
+            </defs>
+            <rect width="600" height="320" fill="url(#brBg)"/>
+            <!-- Bermuda Mountains Silhouette -->
+            <polygon points="0,320 95,185 185,255 290,145 415,245 510,165 600,260 600,320" fill="#14110b" stroke="#bf953f" stroke-opacity="0.3" stroke-width="2"/>
+            <!-- Airdrop Parachute -->
+            <path d="M430,85 Q470,40 510,85 Z" fill="url(#brGold)" opacity="0.9"/>
+            <line x1="435" y1="85" x2="462" y2="128" stroke="#fcf6ba" stroke-width="1.5"/>
+            <line x1="505" y1="85" x2="478" y2="128" stroke="#fcf6ba" stroke-width="1.5"/>
+            <rect x="454" y="128" width="32" height="28" rx="4" fill="#b38728" stroke="#fcf6ba" stroke-width="1.5"/>
+            <!-- Safe Zone Ring -->
+            <circle cx="170" cy="155" r="88" fill="none" stroke="url(#brGold)" stroke-width="2" stroke-dasharray="8 6" opacity="0.55"/>
+            <!-- Big BR Text -->
+            <text x="45" y="185" font-family="Orbitron, sans-serif" font-weight="900" font-size="96" fill="url(#brGold)" letter-spacing="4">BR</text>
+            <text x="48" y="218" font-family="Orbitron, sans-serif" font-weight="700" font-size="18" fill="#e8dfc8" letter-spacing="5">BATTLE ROYALE • BERMUDA</text>
+          </svg>
+        </div>
+        <div class="mode-body">
+          <h2 class="mode-title gold-text">BR MODE (BATTLE ROYALE)</h2>
+          <p class="mode-desc">Full 48-player squad lobbies across Qualifiers, Semi-Finals, and Grand Finals. Survive the zone, stack booyah points, and dominate the championship arena.</p>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <button class="btn-gold" type="button" onclick="event.stopPropagation(); switchView('brView')">REGISTER YOUR SQUAD →</button>
+            <button class="btn-outline" type="button" style="justify-content:center;" onclick="event.stopPropagation(); switchView('pastView')">PAST TOURNAMENTS →</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- CS MODE CARD (NO TOURNAMENT) -->
+      <article class="mode-card" style="opacity:0.85;cursor:default;">
+        <div class="mode-banner">
+          <span class="mode-pill">NO TOURNAMENT</span>
+          <svg viewBox="0 0 600 320" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="csBg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#190c0c"/>
+                <stop offset="50%" stop-color="#0b0b0f"/>
+                <stop offset="100%" stop-color="#241907"/>
+              </linearGradient>
+              <linearGradient id="csGold" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#bf953f"/>
+                <stop offset="50%" stop-color="#fcf6ba"/>
+                <stop offset="100%" stop-color="#aa771c"/>
+              </linearGradient>
+            </defs>
+            <rect width="600" height="320" fill="url(#csBg)"/>
+            <line x1="350" y1="0" x2="250" y2="320" stroke="url(#csGold)" stroke-width="3" opacity="0.5"/>
+            <polygon points="445,85 505,115 505,175 445,205 385,175 385,115" fill="rgba(191,149,63,0.1)" stroke="url(#csGold)" stroke-width="2"/>
+            <text x="445" y="156" text-anchor="middle" font-family="Orbitron, sans-serif" font-weight="900" font-size="34" fill="#fcf6ba" opacity="0.75">4v4</text>
+            <text x="45" y="185" font-family="Orbitron, sans-serif" font-weight="900" font-size="96" fill="url(#csGold)" letter-spacing="4" opacity="0.8">CS</text>
+            <text x="48" y="218" font-family="Orbitron, sans-serif" font-weight="700" font-size="18" fill="#e8dfc8" letter-spacing="5" opacity="0.75">CLASH SQUAD • NO TOURNAMENT</text>
+          </svg>
+        </div>
+        <div class="mode-body">
+          <h2 class="mode-title gold-text">CS MODE (CLASH SQUAD)</h2>
+          <p class="mode-desc">No active Clash Squad tournament is scheduled right now. Stay tuned to our official Instagram handle for upcoming 4v4 knockout announcements.</p>
+          <button class="btn-outline" type="button" style="justify-content:center;opacity:0.65;cursor:not-allowed;" disabled>NO TOURNAMENT</button>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <!-- ==================== BR TOURNAMENT DETAILS VIEW ==================== -->
+  <section id="brView" class="view">
+    <div class="details-wrap">
+      <div class="details-header">
+        <div>
+          <button class="btn-outline" onclick="switchView('homeView')" style="margin-bottom:12px;">← Back to Home</button>
+          <h1 class="gold-text" style="font-family:'Orbitron',sans-serif;font-size:clamp(1.5rem,3.5vw,2.3rem);">BR TOURNAMENT DETAILS</h1>
+        </div>
+        <button class="btn-gold" onclick="openRegModal('Battle Royale (BR Squad)')">PROCEED TO REGISTER SQUAD →</button>
+      </div>
+
+      <!-- Prize Pool & Distribution -->
+      <div class="section-block">
+        <h2 class="section-title gold-text">🏆 PRIZE POOL &amp; DISTRIBUTION</h2>
+        <div class="overview-grid">
+          <div class="glass-card">
+            <div class="stat-label">Total Prize Pool</div>
+            <div class="stat-value gold-text">₹2,200</div>
+          </div>
+          <div class="glass-card">
+            <div class="stat-label">Entry Fee</div>
+            <div class="stat-value gold-text">₹25 / Squad</div>
+          </div>
+          <div class="glass-card">
+            <div class="stat-label">Tournament Stages</div>
+            <div class="stat-value" style="font-size:1.05rem;line-height:1.5;color:#fcf6ba;">Qualifiers → Semi-Finals → Grand Finals</div>
+          </div>
+        </div>
+
+        <h3 style="font-family:'Orbitron',sans-serif;font-size:1rem;color:#fcf6ba;margin-bottom:12px;">TOP 5 PRIZE DISTRIBUTION</h3>
+        <div class="prize-grid">
+          <div class="prize-item top-1">
+            <div class="prize-rank">🥇 1ST PLACE</div>
+            <div class="prize-amt gold-text">₹700</div>
+          </div>
+          <div class="prize-item">
+            <div class="prize-rank">🥈 2ND PLACE</div>
+            <div class="prize-amt gold-text">₹500</div>
+          </div>
+          <div class="prize-item">
+            <div class="prize-rank">🥉 3RD PLACE</div>
+            <div class="prize-amt gold-text">₹350</div>
+          </div>
+          <div class="prize-item">
+            <div class="prize-rank">4TH PLACE</div>
+            <div class="prize-amt gold-text">₹300</div>
+          </div>
+          <div class="prize-item">
+            <div class="prize-rank">5TH PLACE</div>
+            <div class="prize-amt gold-text">₹250</div>
+          </div>
+        </div>
+        <div class="upi-note">⚡ <strong>Instant UPI Payout:</strong> Winning squads receive direct UPI transfer (PhonePe / GPay / Paytm) immediately after Grand Finals result verification.</div>
+      </div>
+
+      <!-- Rules & Regulations -->
+      <div class="section-block">
+        <h2 class="section-title gold-text">📜 RULES &amp; REGULATIONS</h2>
+        <ul class="rules-list">
+          <li><strong>1. Mobile Only:</strong> Emulators, PC players, and external triggers are strictly banned.</li>
+          <li><strong>2. Room Timing:</strong> Custom Room ID &amp; Password will be shared 15 minutes before match start on WhatsApp. Late squads will not be refunded.</li>
+          <li><strong>3. Registered Accounts Only:</strong> Players must join with the exact UID/IGN submitted during registration.</li>
+          <li><strong>4. Teaming Strictly Prohibited:</strong> Any cross-squad teaming results in instant disqualification of both squads.</li>
+        </ul>
+        <div class="anticheat-box">
+          <h4>🚨 ZERO-TOLERANCE ANTI-CHEAT POLICY</h4>
+          <p style="font-size:0.86rem;color:#ffd2d2;">Headshot panels, config files, aimbots, ESP, or any third-party mod tools will result in a <strong>permanent ban</strong> from all DG Elite seasons with zero refund. Our Anti-Cheat Officers actively spectate every lobby.</p>
+        </div>
+      </div>
+
+      <!-- Chat Support -->
+      <div class="section-block">
+        <h2 class="section-title gold-text">💬 LIVE CHAT &amp; WHATSAPP SUPPORT</h2>
+        <div class="support-grid">
+          <div class="glass-card" style="display:flex;flex-direction:column;justify-content:space-between;gap:16px;">
+            <div>
+              <h3 style="font-family:'Orbitron',sans-serif;font-size:1.05rem;color:#fcf6ba;margin-bottom:8px;">Direct WhatsApp Desk</h3>
+              <p style="font-size:0.88rem;color:var(--text-muted);line-height:1.6;">Need help with slot confirmation, UPI payment verification, or room IDs? Message our official tournament desk directly on WhatsApp.</p>
+            </div>
+            <a class="btn-gold" href="https://wa.me/918178396544?text=Hello%20DG%20Elite%20Tournament%20Team%2C%20I%20need%20help%20with%20registration." target="_blank" rel="noopener">💬 CHAT ON WHATSAPP (+91 81783 96544)</a>
+          </div>
+
+          <div class="glass-card chat-box">
+            <div class="chat-messages" id="chatMessages">
+              <div class="msg bot">Welcome to DG Elite Support! Tap a quick question below or type your query.</div>
+            </div>
+            <div class="faq-chips">
+              <button class="chip" onclick="sendQuickFaq('Entry fee kitna hai?')">Entry Fee?</button>
+              <button class="chip" onclick="sendQuickFaq('Prize pool kaise milega?')">Prize Payout?</button>
+              <button class="chip" onclick="sendQuickFaq('Room ID kab milega?')">Room ID Time?</button>
+            </div>
+            <div class="chat-input-row">
+              <input type="text" id="chatInput" placeholder="Ask about rules, slots, UPI..." onkeypress="if(event.key==='Enter') sendChat()" />
+              <button class="btn-gold" style="padding:8px 14px;" onclick="sendChat()">Send</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tournament Management with Custom Logo Emblems -->
+      <div class="section-block">
+        <h2 class="section-title gold-text">👑 TOURNAMENT MANAGEMENT</h2>
+        <div class="team-grid">
+          <div class="team-card">
+            <div class="avatar" style="background:rgba(191,149,63,0.14);border:1.5px solid #fcf6ba;">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fcf6ba" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 4l3 12h14l3-12-6 7-4-7-4 7-6-7z"></path>
+                <path d="M5 20h14"></path>
+              </svg>
+            </div>
+            <div class="team-name">DG NINJA</div>
+            <div class="team-role">Head Organiser</div>
+          </div>
+          <div class="team-card">
+            <div class="avatar" style="background:rgba(191,149,63,0.14);border:1.5px solid #fcf6ba;">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fcf6ba" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+              </svg>
+            </div>
+            <div class="team-name">SHIVAM (DON)</div>
+            <div class="team-role">Lead Organiser</div>
+          </div>
+          <div class="team-card">
+            <div class="avatar" style="background:rgba(191,149,63,0.14);border:1.5px solid #fcf6ba;">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fcf6ba" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <path d="M9 12l2 2 4-4"></path>
+              </svg>
+            </div>
+            <div class="team-name">GAUTAM (DARK LORD)</div>
+            <div class="team-role">Anti-Cheat Officer</div>
+          </div>
+          <div class="team-card">
+            <div class="avatar" style="background:rgba(191,149,63,0.14);border:1.5px solid #fcf6ba;">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fcf6ba" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"></circle>
+                <line x1="12" y1="3" x2="12" y2="7"></line>
+                <line x1="12" y1="17" x2="12" y2="21"></line>
+                <line x1="3" y1="12" x2="7" y2="12"></line>
+                <line x1="17" y1="12" x2="21" y2="12"></line>
+              </svg>
+            </div>
+            <div class="team-name">SUMAN</div>
+            <div class="team-role">Junior Anti-Cheat Officer</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="text-align:center;margin-top:24px;">
+        <button class="btn-gold" style="padding:14px 28px;font-size:0.9rem;" onclick="openRegModal('Battle Royale (BR Squad)')">FILL SQUAD REGISTRATION FORM →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PAST TOURNAMENTS VIEW ==================== -->
+  <section id="pastView" class="view">
+    <div class="details-wrap">
+      <div class="details-header">
+        <div>
+          <button class="btn-outline" onclick="switchView('homeView')" style="margin-bottom:12px;">← Back to Home</button>
+          <h1 class="gold-text" style="font-family:'Orbitron',sans-serif;font-size:clamp(1.5rem,3.5vw,2.3rem);">PAST TOURNAMENTS ARCHIVE</h1>
+          <p style="font-size:0.86rem;color:var(--text-muted);margin-top:6px;">Click on any season card (e.g. Season 01) to inspect full standings, stage dates, and match records.</p>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <h2 class="section-title gold-text">🏆 DG ELITE SEASONS DIRECTORY (S01 – S12)</h2>
+        <div class="overview-grid" id="seasonsGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== REGISTRATION MODAL ==================== -->
+  <div class="modal-overlay" id="regModal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeRegModal()">&times;</button>
+      <h2 class="gold-text" style="font-family:'Orbitron',sans-serif;font-size:1.3rem;">SQUAD REGISTRATION</h2>
+      <p style="font-size:0.82rem;color:var(--text-muted);margin-top:4px;">Submit your squad details. Confirmation will be sent directly to our official email.</p>
+
+      <form id="regForm" class="form-grid" onsubmit="handleRegSubmit(event)">
+        <div class="field">
+          <label>Tournament Mode</label>
+          <select id="regMode" name="Tournament_Mode" required>
+            <option value="Battle Royale (BR Squad)">Battle Royale (BR Squad)</option>
+            <option value="Clash Squad (CS 4v4)">Clash Squad (CS 4v4)</option>
+          </select>
+        </div>
+
+        <div class="form-row-2">
+          <div class="field">
+            <label>Squad Name *</label>
+            <input type="text" id="squadName" name="Squad_Name" placeholder="e.g. DG Legends" required />
+          </div>
+          <div class="field">
+            <label>Captain Name *</label>
+            <input type="text" id="captainName" name="Captain_Name" placeholder="Captain IGN / Name" required />
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="field">
+            <label>WhatsApp Number *</label>
+            <input type="tel" id="whatsappNum" name="WhatsApp_Number" placeholder="10-digit WhatsApp no." required />
+          </div>
+          <div class="field">
+            <label>Email Address *</label>
+            <input type="email" id="captainEmail" name="Email" placeholder="your@email.com" required />
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="field">
+            <label>Player 1 (Captain) UID / IGN *</label>
+            <input type="text" id="p1" name="Player_1" placeholder="IGN / UID" required />
+          </div>
+          <div class="field">
+            <label>Player 2 UID / IGN *</label>
+            <input type="text" id="p2" name="Player_2" placeholder="IGN / UID" required />
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="field">
+            <label>Player 3 UID / IGN *</label>
+            <input type="text" id="p3" name="Player_3" placeholder="IGN / UID" required />
+          </div>
+          <div class="field">
+            <label>Player 4 UID / IGN *</label>
+            <input type="text" id="p4" name="Player_4" placeholder="IGN / UID" required />
+          </div>
+        </div>
+
+        <button type="submit" class="btn-gold" id="submitBtn" style="width:100%;margin-top:6px;padding:12px;">
+          <span class="spinner" id="submitSpinner"></span>
+          <span id="submitBtnText">SUBMIT REGISTRATION</span>
+        </button>
+
+        <div class="fallback-box" id="fallbackBox">
+          <p style="margin-bottom:8px;color:#ffb4b4;">Network issue detected. Send your details directly via Email App:</p>
+          <a id="mailtoFallback" class="btn-outline" href="#">📧 Send via Email App</a>
+        </div>
+      </form>
+
+      <!-- Success Confirmation Screen -->
+      <div class="confirm-box" id="confirmBox">
+        <div style="font-size:2.6rem;margin-bottom:8px;">🏆</div>
+        <h3 class="gold-text" style="font-family:'Orbitron',sans-serif;font-size:1.25rem;margin-bottom:8px;">REGISTRATION RECEIVED!</h3>
+        <p style="font-size:0.88rem;color:#d6d0c4;margin-bottom:18px;" id="confirmSummary"></p>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <a id="confirmWaLink" class="btn-gold" href="#" target="_blank" rel="noopener">💬 CONFIRM SLOT ON WHATSAPP</a>
+          <button class="btn-outline" onclick="closeRegModal()">Close Window</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SEASON DETAILS MODAL ==================== -->
+  <div class="modal-overlay" id="seasonModal">
+    <div class="modal-box" style="max-width:680px;">
+      <button class="modal-close" onclick="closeSeasonModal()">&times;</button>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:6px;">
+        <span id="smBadge" class="hero-tag" style="margin-bottom:0;">COMPLETED</span>
+        <span id="smDates" style="font-size:0.78rem;color:var(--text-muted);"></span>
+      </div>
+      <h2 id="smTitle" class="gold-text" style="font-family:'Orbitron',sans-serif;font-size:1.35rem;margin-bottom:14px;"></h2>
+
+      <!-- Champion & Prize Highlight -->
+      <div class="overview-grid" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin-bottom:18px;">
+        <div class="glass-card" style="padding:14px;border-color:#fcf6ba;background:rgba(191,149,63,0.14);">
+          <div class="stat-label">👑 Champion Squad</div>
+          <div id="smChampion" class="gold-text" style="font-family:'Orbitron',sans-serif;font-size:1.05rem;font-weight:800;"></div>
+        </div>
+        <div class="glass-card" style="padding:14px;">
+          <div class="stat-label">💰 Total Prize Pool</div>
+          <div id="smPrize" class="gold-text" style="font-family:'Orbitron',sans-serif;font-size:1.05rem;font-weight:800;"></div>
+        </div>
+        <div class="glass-card" style="padding:14px;">
+          <div class="stat-label">🎯 Total Lobbies</div>
+          <div id="smLobbies" style="font-family:'Orbitron',sans-serif;font-size:1.05rem;font-weight:800;color:#fcf6ba;"></div>
+        </div>
+      </div>
+
+      <!-- Top 5 Final Standings -->
+      <div style="margin-bottom:18px;overflow-x:auto;">
+        <h3 style="font-family:'Orbitron',sans-serif;font-size:0.9rem;color:#fcf6ba;margin-bottom:6px;">🏆 TOP 5 FINAL STANDINGS</h3>
+        <table class="standings-table">
+          <thead>
+            <tr>
+              <th>RANK</th>
+              <th>SQUAD NAME</th>
+              <th>BOOYAHS</th>
+              <th>KILLS</th>
+              <th>POINTS</th>
+              <th>PRIZE</th>
+            </tr>
+          </thead>
+          <tbody id="smStandingsBody"></tbody>
+        </table>
+      </div>
+
+      <!-- Stage Timeline -->
+      <div style="margin-bottom:18px;">
+        <h3 style="font-family:'Orbitron',sans-serif;font-size:0.9rem;color:#fcf6ba;margin-bottom:8px;">📅 TOURNAMENT STAGE TIMELINE</h3>
+        <div id="smTimeline" class="overview-grid" style="grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px;margin-bottom:0;"></div>
+      </div>
+
+      <!-- Absent / Disqualified Record -->
+      <div style="padding:12px 14px;border-radius:10px;border:1px solid rgba(255,59,59,0.45);background:rgba(255,59,59,0.08);">
+        <h4 style="font-family:'Orbitron',sans-serif;font-size:0.82rem;color:#ff7b7b;margin-bottom:6px;">⚠️ ABSENT / DISQUALIFIED PLAYERS RECORD</h4>
+        <ul id="smDisqualified" style="padding-left:18px;font-size:0.8rem;color:#ffd6d6;line-height:1.55;"></ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gold Toast -->
+  <div class="gold-toast" id="goldToast">
+    <div id="toastHeading" class="gold-text" style="font-family:'Orbitron',sans-serif;font-weight:800;font-size:0.9rem;margin-bottom:4px;"></div>
+    <div id="toastBody" style="font-size:0.82rem;color:#e5dfd2;margin-bottom:10px;"></div>
+    <a id="toastWaLink" class="btn-gold" style="padding:7px 12px;font-size:0.74rem;" href="#" target="_blank" rel="noopener">Open WhatsApp →</a>
+  </div>
+
+  <footer>
+    &copy; 2026 <span class="gold-text" style="font-weight:700;">DG ELITE TOURNAMENT</span>. All Rights Reserved.
+  </footer>
+
+  <script>
+    const WEB3FORMS_ACCESS_KEY = 'fbb05a66-09c5-49be-84d0-75f91a81380a';
+    const TOURNAMENT_EMAIL = 'dgelitetournament@gmail.com';
+    const WHATSAPP_NUMBER = '918178396544';
+
+    const regModal = document.getElementById('regModal');
+    const regForm = document.getElementById('regForm');
+    const confirmBox = document.getElementById('confirmBox');
+    const fallbackBox = document.getElementById('fallbackBox');
+    const submitBtn = document.getElementById('submitBtn');
+    const submitSpinner = document.getElementById('submitSpinner');
+    const submitBtnText = document.getElementById('submitBtnText');
+    const goldToast = document.getElementById('goldToast');
+    const toastHeading = document.getElementById('toastHeading');
+    const toastBody = document.getElementById('toastBody');
+    const toastWaLink = document.getElementById('toastWaLink');
+    const seasonModal = document.getElementById('seasonModal');
+    const chatMessages = document.getElementById('chatMessages');
+    const chatInput = document.getElementById('chatInput');
+    let toastTimer = null;
+
+    // Sample Archive Data for Seasons 01 - 12 (Easily editable later)
+    const SEASONS_DATA = [
+      {
+        id: 1,
+        title: 'DG ELITE SEASON 01',
+        status: 'COMPLETED',
+        dates: '10 Jan – 18 Jan 2025',
+        champion: 'TEAM VANGUARD',
+        prizePool: '₹1,500',
+        lobbies: '6 Lobbies (48 Squads)',
+        standings: [
+          { rank: '#1', squad: 'TEAM VANGUARD', booyahs: 3, kills: 42, points: 78, prize: '₹600' },
+          { rank: '#2', squad: 'RUTHLESS X', booyahs: 2, kills: 36, points: 64, prize: '₹400' },
+          { rank: '#3', squad: 'NIGHT HAWKS', booyahs: 1, kills: 29, points: 51, prize: '₹250' },
+          { rank: '#4', squad: 'ALPHA SQUAD', booyahs: 1, kills: 24, points: 44, prize: '₹150' },
+          { rank: '#5', squad: 'SHADOW REAPERS', booyahs: 0, kills: 22, points: 36, prize: '₹100' }
+        ],
+        timeline: [
+          { stage: 'Qualifiers', date: '10–12 Jan 2025' },
+          { stage: 'Semi-Finals', date: '15 Jan 2025' },
+          { stage: 'Grand Finals', date: '18 Jan 2025' }
+        ],
+        disqualified: [
+          'TOXIC_BOY (UID: 482910442) – Absent in Semi-Finals Lobby 2',
+          'DARK_SNIPER (UID: 910283741) – Disqualified (Unregistered Substitute)'
+        ]
+      },
+      {
+        id: 2,
+        title: 'DG ELITE SEASON 02',
+        status: 'COMPLETED',
+        dates: '02 Feb – 10 Feb 2025',
+        champion: 'ROYAL PREDATORS',
+        prizePool: '₹1,800',
+        lobbies: '8 Lobbies (64 Squads)',
+        standings: [
+          { rank: '#1', squad: 'ROYAL PREDATORS', booyahs: 3, kills: 45, points: 81, prize: '₹700' },
+          { rank: '#2', squad: 'DEADSHOT CREW', booyahs: 2, kills: 34, points: 62, prize: '₹450' },
+          { rank: '#3', squad: 'INFERNO ESPORTS', booyahs: 1, kills: 31, points: 53, prize: '₹300' },
+          { rank: '#4', squad: 'VIPER CLAN', booyahs: 1, kills: 25, points: 45, prize: '₹200' },
+          { rank: '#5', squad: 'STORM BREAKERS', booyahs: 0, kills: 20, points: 34, prize: '₹150' }
+        ],
+        timeline: [
+          { stage: 'Qualifiers', date: '02–05 Feb 2025' },
+          { stage: 'Semi-Finals', date: '08 Feb 2025' },
+          { stage: 'Grand Finals', date: '10 Feb 2025' }
+        ],
+        disqualified: [
+          'KILLER_FF (UID: 392817465) – Absent during Grand Finals Check-in'
+        ]
+      }
+    ];
+
+    // Populate Seasons 03 to 12 with clean archive records
+    for (let i = 3; i <= 12; i++) {
+      const num = String(i).padStart(2, '0');
+      const isOngoing = i === 11;
+      const isUpcoming = i === 12;
+      SEASONS_DATA.push({
+        id: i,
+        title: `DG ELITE SEASON ${num}`,
+        status: isOngoing ? 'ONGOING' : isUpcoming ? 'UPCOMING' : 'COMPLETED',
+        dates: isOngoing ? 'Active Season' : isUpcoming ? 'Coming Soon' : `Season ${num} Archive`,
+        champion: isOngoing ? 'TBD (Finals Live)' : isUpcoming ? 'Registrations Soon' : `DG CHAMPIONS S${num}`,
+        prizePool: i >= 10 ? '₹2,200' : '₹2,000',
+        lobbies: '8 Lobbies (48–64 Squads)',
+        standings: [
+          { rank: '#1', squad: isOngoing || isUpcoming ? 'TBD' : `DG CHAMPIONS S${num}`, booyahs: 3, kills: 40, points: 76, prize: '₹700' },
+          { rank: '#2', squad: isOngoing || isUpcoming ? 'TBD' : `APEX TITANS S${num}`, booyahs: 2, kills: 33, points: 61, prize: '₹500' },
+          { rank: '#3', squad: isOngoing || isUpcoming ? 'TBD' : `BLAZE FORCE S${num}`, booyahs: 1, kills: 28, points: 50, prize: '₹350' },
+          { rank: '#4', squad: isOngoing || isUpcoming ? 'TBD' : `OMEGA UNIT S${num}`, booyahs: 1, kills: 22, points: 42, prize: '₹300' },
+          { rank: '#5', squad: isOngoing || isUpcoming ? 'TBD' : `NOVA SQUAD S${num}`, booyahs: 0, kills: 19, points: 33, prize: '₹250' }
+        ],
+        timeline: [
+          { stage: 'Qualifiers', date: 'Stage 1' },
+          { stage: 'Semi-Finals', date: 'Stage 2' },
+          { stage: 'Grand Finals', date: 'Final Stage' }
+        ],
+        disqualified: ['No major anti-cheat violations recorded in final lobby.']
+      });
+    }
+
+    function switchView(viewId) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      const target = document.getElementById(viewId);
+      if (target) target.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openRegModal(mode) {
+      if (!regModal) return;
+      document.getElementById('regMode').value = mode || 'Battle Royale (BR Squad)';
+      regForm.style.display = 'grid';
+      confirmBox.classList.remove('show');
+      fallbackBox.style.display = 'none';
+      regModal.classList.add('open');
+    }
+
+    function closeRegModal() {
+      if (regModal) regModal.classList.remove('open');
+    }
+
+    if (regModal) {
+      regModal.addEventListener('click', (e) => {
+        if (e.target === regModal) closeRegModal();
+      });
+    }
+
+    function renderSeasonsGrid() {
+      const grid = document.getElementById('seasonsGrid');
+      if (!grid) return;
+      grid.innerHTML = SEASONS_DATA.map(s => {
+        const badgeColor = s.status === 'COMPLETED' ? '#22c55e' : s.status === 'ONGOING' ? '#fcf6ba' : '#a69e8e';
+        return `
+          <div class="glass-card season-card" onclick="openSeasonModal(${s.id})">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <span style="font-family:'Orbitron',sans-serif;font-size:0.72rem;color:${badgeColor};letter-spacing:1px;">● ${s.status}</span>
+              <span style="font-size:0.75rem;color:var(--text-muted);">${s.dates}</span>
+            </div>
+            <div style="font-family:'Orbitron',sans-serif;font-size:1.15rem;font-weight:800;margin-bottom:6px;" class="gold-text">${s.title}</div>
+            <div style="font-size:0.84rem;color:#e8dfc8;margin-bottom:4px;">👑 Champion: <strong>${s.champion}</strong></div>
+            <div style="font-size:0.82rem;color:var(--text-muted);">Prize Pool: ${s.prizePool} • Click for Details →</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openSeasonModal(seasonId) {
+      const season = SEASONS_DATA.find(s => s.id === seasonId);
+      if (!season || !seasonModal) return;
+
+      document.getElementById('smBadge').textContent = season.status;
+      document.getElementById('smDates').textContent = season.dates;
+      document.getElementById('smTitle').textContent = season.title;
+      document.getElementById('smChampion').textContent = season.champion;
+      document.getElementById('smPrize').textContent = season.prizePool;
+      document.getElementById('smLobbies').textContent = season.lobbies;
+
+      document.getElementById('smStandingsBody').innerHTML = season.standings.map(row => `
+        <tr>
+          <td>${row.rank}</td>
+          <td>${row.squad}</td>
+          <td>${row.booyahs}</td>
+          <td>${row.kills}</td>
+          <td>${row.points}</td>
+          <td>${row.prize}</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('smTimeline').innerHTML = season.timeline.map(t => `
+        <div class="glass-card" style="padding:10px 12px;">
+          <div style="font-size:0.72rem;color:var(--text-muted);text-transform:uppercase;">${t.stage}</div>
+          <div style="font-family:'Orbitron',sans-serif;font-size:0.85rem;color:#fcf6ba;margin-top:3px;">${t.date}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('smDisqualified').innerHTML = season.disqualified.map(item => `<li>${item}</li>`).join('');
+
+      seasonModal.classList.add('open');
+    }
+
+    function closeSeasonModal() {
+      if (seasonModal) seasonModal.classList.remove('open');
+    }
+
+    if (seasonModal) {
+      seasonModal.addEventListener('click', (e) => {
+        if (e.target === seasonModal) closeSeasonModal();
+      });
+    }
+
+    function showToast(title, body, waUrl) {
+      toastHeading.textContent = title;
+      toastBody.textContent = body;
+      toastWaLink.href = waUrl;
+      goldToast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => goldToast.classList.remove('show'), 7000);
+    }
+
+    async function handleRegSubmit(e) {
+      e.preventDefault();
+      fallbackBox.style.display = 'none';
+      submitBtn.disabled = true;
+      submitSpinner.style.display = 'inline-block';
+      submitBtnText.textContent = 'SENDING...';
+
+      const data = {
+        access_key: WEB3FORMS_ACCESS_KEY,
+        subject: `New DG Elite Registration: ${document.getElementById('squadName').value}`,
+        from_name: 'DG Elite Tournament Portal',
+        Tournament_Mode: document.getElementById('regMode').value,
+        Squad_Name: document.getElementById('squadName').value,
+        Captain_Name: document.getElementById('captainName').value,
+        WhatsApp_Number: document.getElementById('whatsappNum').value,
+        Email: document.getElementById('captainEmail').value,
+        Player_1: document.getElementById('p1').value,
+        Player_2: document.getElementById('p2').value,
+        Player_3: document.getElementById('p3').value,
+        Player_4: document.getElementById('p4').value
+      };
+
+      const waText = encodeURIComponent(
+        `🔥 DG ELITE REGISTRATION\nMode: ${data.Tournament_Mode}\nSquad: ${data.Squad_Name}\nCaptain: ${data.Captain_Name}\nWhatsApp: ${data.WhatsApp_Number}\nP1: ${data.Player_1}\nP2: ${data.Player_2}\nP3: ${data.Player_3}\nP4: ${data.Player_4}`
+      );
+      const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${waText}`;
+
+      try {
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(data)
+        });
+        const result = await res.json();
+
+        if (result.success) {
+          regForm.style.display = 'none';
+          document.getElementById('confirmSummary').textContent =
+            `Squad "${data.Squad_Name}" (${data.Tournament_Mode}) has been submitted to ${TOURNAMENT_EMAIL}. Complete your slot confirmation on WhatsApp.`;
+          document.getElementById('confirmWaLink').href = waUrl;
+          confirmBox.classList.add('show');
+          showToast('Registration Sent!', `Squad ${data.Squad_Name} details sent to DG Elite.`, waUrl);
+          regForm.reset();
+        } else {
+          throw new Error(result.message || 'Submission failed');
+        }
+      } catch (err) {
+        const mailBody = encodeURIComponent(
+          `Mode: ${data.Tournament_Mode}\nSquad: ${data.Squad_Name}\nCaptain: ${data.Captain_Name}\nWhatsApp: ${data.WhatsApp_Number}\nEmail: ${data.Email}\nP1: ${data.Player_1}\nP2: ${data.Player_2}\nP3: ${data.Player_3}\nP4: ${data.Player_4}`
+        );
+        document.getElementById('mailtoFallback').href =
+          `mailto:${TOURNAMENT_EMAIL}?subject=${encodeURIComponent(data.subject)}&body=${mailBody}`;
+        fallbackBox.style.display = 'block';
+      } finally {
+        submitBtn.disabled = false;
+        submitSpinner.style.display = 'none';
+        submitBtnText.textContent = 'SUBMIT REGISTRATION';
+      }
+    }
+
+    // Initialize Past Seasons Grid on load
+    renderSeasonsGrid();
+
+    // Live Support Chat Functions
+    function appendMsg(text, sender) {
+      if (!chatMessages) return;
+      const div = document.createElement('div');
+      div.className = `msg ${sender}`;
+      div.textContent = text;
+      chatMessages.appendChild(div);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function getBotReply(q) {
+      const text = q.toLowerCase();
+      if (text.includes('fee') || text.includes('entry') || text.includes('kitna')) {
+        return 'BR Squad entry fee sirf ₹25 per squad hai, aur Total Prize Pool ₹2,200 hai.';
+      }
+      if (text.includes('prize') || text.includes('upi') || text.includes('payout')) {
+        return 'Top 5 squads ko ₹700, ₹500, ₹350, ₹300, ₹250 milte hain—Grand Finals ke turant baad instant UPI payout hota hai.';
+      }
+      if (text.includes('room') || text.includes('id') || text.includes('time')) {
+        return 'Custom Room ID & Password match start hone se 15 minute pehle WhatsApp par share kiya jata hai.';
+      }
+      return 'Thanks for messaging! Fast help ke liye left side wale "Chat on WhatsApp" button par click karein.';
+    }
+
+    function sendQuickFaq(q) {
+      appendMsg(q, 'user');
+      setTimeout(() => appendMsg(getBotReply(q), 'bot'), 350);
+    }
+
+    function sendChat() {
+      if (!chatInput) return;
+      const val = chatInput.value.trim();
+      if (!val) return;
+      appendMsg(val, 'user');
+      chatInput.value = '';
+      setTimeout(() => appendMsg(getBotReply(val), 'bot'), 350);
+    }
+  </script>
+</body>
+</html>
